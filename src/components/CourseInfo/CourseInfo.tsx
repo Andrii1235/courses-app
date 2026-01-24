@@ -12,7 +12,7 @@ import styles from "./CourseInfo.module.css";
 
 const CourseInfo: React.FC<CourseInfoProps> = ({
     course,
-    authors = [],
+    authors,
     onBack,
 }) => {
     const courseData = course ?? mockedCoursesList[0];

@@ -3,6 +3,14 @@ import { Author, Course } from "./constants.types";
 export const mockedCoursesList: Course[] = [
     {
         id: "de5aaa59-90f5-4dbc-b8a9-aaf205c551ba",
+        title: "Course 1",
+        description: "Course 1 description",
+        duration: 60,
+        creationDate: "01/01/2025",
+        authors: ["id1", "id2"],
+    },
+    {
+        id: "de5aaa59-90f5-4dbc-b8a9-aaf205c551ba",
         title: "JavaScript",
         description: `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
                     has been the industry's standard dummy text ever since the 1500s, when an unknown
