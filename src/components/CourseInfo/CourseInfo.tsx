@@ -10,7 +10,21 @@ import { BUTTON_TEXT } from "../../constants";
 
 import styles from "./CourseInfo.module.css";
 
-const CourseInfo: React.FC<CourseInfoProps> = ({ course, authors, onBack }) => {
+const CourseInfo: React.FC<CourseInfoProps> = ({
+    course,
+    authors = [],
+    onBack,
+}) => {
+    if (!course) {
+        return (
+            <section className={`${styles["course-info"]} ${styles["page--courseInfo"]}`}>
+                <div className={styles["course-info__actions"]}>
+                    <Button buttonText={BUTTON_TEXT.BACK} onClick={onBack} />
+                </div>
+            </section>
+        );
+    }
+
     const authorsString = resolveAuthors(course, authors).join(", ");
 
     const durationText = getCourseDuration(course.duration);
