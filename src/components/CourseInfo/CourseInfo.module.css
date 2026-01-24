@@ -1,6 +1,5 @@
 .page--courseInfo {
     padding: 54px 0 40px 0;
-    
 }
 
 .course-info {
@@ -60,17 +59,12 @@
     line-height: 1.6;
 }
 
-.course-info__meta-value,
-.course-info__meta-value--bold {
+.course-info__meta-value {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;
     display: inline;
-}
-
-.course-info__meta-value--bold {
-    font-weight: var(--font-weight-bold);
 }
 
 .course-info__meta-duration {
