@@ -8,7 +8,7 @@ const EmptyCourseList: React.FC = () => {
     return (
         <div className={styles["empty-courses"]}>
             <h2 className={styles["empty-courses__title"]}>
-                Your List Is Empty
+                Course List is Empty
             </h2>
             <p className={styles["empty-courses__subtitle"]}>
                 Please use "Add New Course" button to add your first course
