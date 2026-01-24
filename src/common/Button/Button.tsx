@@ -1,6 +1,8 @@
 import React from "react";
+
 import { ButtonProps } from "./Button.types";
-import "./Button.css";
+
+import styles from "./Button.module.css";
 
 const Button: React.FC<ButtonProps> = ({
     buttonText,
@@ -8,7 +10,7 @@ const Button: React.FC<ButtonProps> = ({
     ...rest
 }) => {
     return (
-        <button className="button" type={type} {...rest}>
+        <button className={styles.button} type={type} {...rest}>
             {buttonText}
         </button>
     );

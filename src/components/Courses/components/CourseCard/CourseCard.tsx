@@ -1,53 +1,61 @@
 import Button from "../../../../common/Button/Button";
-import { formatCreationDate } from "../../../../helpers/formatCreationDate";
-import { getCourseDuration } from "../../../../helpers/getCourseDuration";
+
+import formatCreationDate from "../../../../helpers/formatCreationDate";
+import getCourseDuration from "../../../../helpers/getCourseDuration";
+import resolveAuthors from "../../../../helpers/resolveAuthors";
+
 import { CourseCardProps } from "./CourseCard.types";
-import "./CourseCard.css";
+
+import { BUTTON_TEXT } from "../../../../constants";
+
+import styles from "./CourseCard.module.css";
 
 const CourseCard: React.FC<CourseCardProps> = ({ course, authors }) => {
-    const courseAuthorsNames = course.authors
-        .map(
-            (authorId) => authors.find((author) => author.id === authorId)?.name
-        )
-        .filter(Boolean) as string[];
-
-    const authorsString = courseAuthorsNames.join(", ");
+    const authorsString = resolveAuthors(course, authors).join(", ");
 
     return (
-        <article className="course-card">
-            <h2 className="course-card__title">{course.title}</h2>
+        <article className={styles["course-card"]}>
+            <h2 className={styles["course-card__title"]}>{course.title}</h2>
 
-            <div className="course-card__main">
-                <p className="course-card__description">{course.description}</p>
-                
-                <div className="course-card__sidebar">
-                    <div className="course-card__info">
-                        <div className="course-card__info-row">
-                            <span className="course-card__label">Authors:</span>
-                            <span className="course-card__value course-card__authors">
+            <div className={styles["course-card__main"]}>
+                <p className={styles["course-card__description"]}>
+                    {course.description}
+                </p>
+
+                <div className={styles["course-card__sidebar"]}>
+                    <div className={styles["course-card__info"]}>
+                        <div className={styles["course-card__info-row"]}>
+                            <span className={styles["course-card__label"]}>
+                                Authors:
+                            </span>
+                            <span
+                                className={`${styles["course-card__value"]} ${styles["course-card__authors"]}`}
+                            >
                                 {authorsString}
                             </span>
                         </div>
 
-                        <div className="course-card__info-row">
-                            <span className="course-card__label">
+                        <div className={styles["course-card__info-row"]}>
+                            <span className={styles["course-card__label"]}>
                                 Duration:
                             </span>
-                            <span className="course-card__value">
+                            <span className={styles["course-card__value"]}>
                                 {getCourseDuration(course.duration)}
                             </span>
                         </div>
 
-                        <div className="course-card__info-row">
-                            <span className="course-card__label">Created:</span>
-                            <span className="course-card__value">
+                        <div className={styles["course-card__info-row"]}>
+                            <span className={styles["course-card__label"]}>
+                                Created:
+                            </span>
+                            <span className={styles["course-card__value"]}>
                                 {formatCreationDate(course.creationDate)}
                             </span>
                         </div>
                     </div>
 
-                    <div className="course-card__button-wrapper">
-                        <Button buttonText="Show course" />
+                    <div className={styles["course-card__button-wrapper"]}>
+                        <Button buttonText={BUTTON_TEXT.SHOW_COURSE} />
                     </div>
                 </div>
             </div>

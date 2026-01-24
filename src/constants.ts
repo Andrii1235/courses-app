@@ -49,3 +49,11 @@ export const mockedAuthorsList: Author[] = [
         name: "Valentina Larina",
     },
 ];
+
+export const BUTTON_TEXT = {
+    LOGOUT: "Logout",
+    SHOW_COURSE: "Show course",
+    BACK: "Back",
+    ADD_NEW_COURSE: "Add New Course",
+    SEARCH: "Search",
+} as const;

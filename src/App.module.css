@@ -1,11 +1,17 @@
 :root {
+    --header-height: 80px;
+
     --font-weight-regular: 400;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
+    --font-weight-h3: 700;
 
     --font-size-base: 16px;
     --font-size-heading: 20px;
     --font-size-small: 14px;
+    --font-size-h3: 28px;
+
+    --color-text-dark: #1d2b36;
 }
 
 *,

@@ -1,4 +1,4 @@
-export const getCourseDuration = (durationInMinutes: number): string => {
+const getCourseDuration = (durationInMinutes: number): string => {
     const hours = Math.floor(durationInMinutes / 60);
     const minutes = durationInMinutes % 60;
 
@@ -9,3 +9,5 @@ export const getCourseDuration = (durationInMinutes: number): string => {
 
     return `${hoursString}:${minutesString} ${suffix}`;
 };
+
+export default getCourseDuration;
