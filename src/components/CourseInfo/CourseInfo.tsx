@@ -6,15 +6,15 @@ import { CourseInfoProps } from "./CourseInfo.types";
 
 import Button from "../../common/Button/Button";
 
-import { BUTTON_TEXT, mockedAuthorsList, mockedCoursesList } from "../../constants";
+import {
+    BUTTON_TEXT,
+    mockedAuthorsList,
+    mockedCoursesList,
+} from "../../constants";
 
 import styles from "./CourseInfo.module.css";
 
-const CourseInfo: React.FC<CourseInfoProps> = ({
-    course,
-    authors,
-    onBack,
-}) => {
+const CourseInfo: React.FC<CourseInfoProps> = ({ course, authors, onBack }) => {
     const courseData = course ?? mockedCoursesList[0];
     const authorsData =
         (authors && authors.length > 0 ? authors : mockedAuthorsList) ?? [];
@@ -31,7 +31,20 @@ const CourseInfo: React.FC<CourseInfoProps> = ({
         );
     }
 
-    const authorsString = resolveAuthors(courseData, authorsData).join(", ");
+    let authorsString = "";
+
+    if (authors && authors.length > 0) {
+        authorsString = resolveAuthors(courseData, authors).join(", ");
+    } else if (
+        Array.isArray(courseData.authors) &&
+        courseData.authors.length > 0
+    ) {
+        authorsString = (courseData.authors as string[]).join(", ");
+    } else {
+        authorsString = resolveAuthors(courseData, mockedAuthorsList).join(
+            ", "
+        );
+    }
 
     const durationText = getCourseDuration(courseData.duration);
     const [time, unit] = durationText.split(" ");
@@ -64,23 +77,8 @@ const CourseInfo: React.FC<CourseInfoProps> = ({
                             <span className={styles["course-info__meta-label"]}>
                                 Duration:
                             </span>
-                            <span
-                                className={styles["course-info__meta-duration"]}
-                            >
-                                <span
-                                    className={
-                                        styles["course-info__meta-value--bold"]
-                                    }
-                                >
-                                    {time}
-                                </span>{" "}
-                                <span
-                                    className={
-                                        styles["course-info__meta-value"]
-                                    }
-                                >
-                                    {unit}
-                                </span>
+                            <span className={styles["course-info__meta-value"]}>
+                                <b>{time}</b> {unit}
                             </span>
                         </p>
                         <p className={styles["course-info__meta-row"]}>
