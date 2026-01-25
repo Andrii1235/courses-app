@@ -1,7 +1,7 @@
 import { Author, Course } from "../../constants.types";
 
 export interface CourseInfoProps {
-    course: Course;
+    course: Course | undefined;
     authors: Author[];
     onBack?: () => void;
 }

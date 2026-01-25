@@ -13,13 +13,13 @@ import styles from "./CourseInfo.module.css";
 const CourseInfo: React.FC<CourseInfoProps> = ({ course, authors, onBack }) => {
     const authorsString = resolveAuthors(course, authors).join(", ");
 
-    const durationText = getCourseDuration(course.duration);
+    const durationText = getCourseDuration(course?.duration);
 
     return (
         <section
             className={`${styles["course-info"]} ${styles["page--courseInfo"]}`}
         >
-            <h2 className={styles["course-info__title"]}>{course.title}</h2>
+            <h2 className={styles["course-info__title"]}>{course?.title}</h2>
 
             <div className={styles["course-info__card"]}>
                 <p className={styles["course-info__card-title"]}>
@@ -27,7 +27,7 @@ const CourseInfo: React.FC<CourseInfoProps> = ({ course, authors, onBack }) => {
                 </p>
                 <div className={styles["course-info__description"]}>
                     <p className={styles["course-info__description-text"]}>
-                        {course.description}
+                        {course?.description}
                     </p>
 
                     <div className={styles["course-info__meta-column"]}>
@@ -36,7 +36,7 @@ const CourseInfo: React.FC<CourseInfoProps> = ({ course, authors, onBack }) => {
                                 ID:
                             </span>
                             <span className={styles["course-info__meta-value"]}>
-                                {course.id}
+                                {course?.id}
                             </span>
                         </p>
                         <p className={styles["course-info__meta-row"]}>
@@ -52,7 +52,7 @@ const CourseInfo: React.FC<CourseInfoProps> = ({ course, authors, onBack }) => {
                                 Created:
                             </span>
                             <span className={styles["course-info__meta-value"]}>
-                                {formatCreationDate(course.creationDate)}
+                                {formatCreationDate(course?.creationDate)}
                             </span>
                         </p>
                         <p className={styles["course-info__meta-row"]}>
