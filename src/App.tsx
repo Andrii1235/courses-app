@@ -5,7 +5,6 @@ import Courses from "./components/Courses/Courses";
 import { mockedCoursesList, mockedAuthorsList } from "./constants";
 
 import styles from "./App.module.css";
-import CourseInfo from "./components/CourseInfo/CourseInfo";
 
 function App() {
     const hasCourses = mockedCoursesList.length > 0;
@@ -22,7 +21,6 @@ function App() {
                 ) : (
                     <EmptyCourseList />
                 )}
-                <CourseInfo courses={mockedCoursesList} authors={mockedAuthorsList} showCourseId="b5630fdd-7bf7-4d39-b75a-2b5906fd0916" onBack={()=>{}}/>
             </main>
         </div>
     );

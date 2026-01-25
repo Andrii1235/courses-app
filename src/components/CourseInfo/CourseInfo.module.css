@@ -68,7 +68,7 @@
     display: inline-block;
 }
 
-.sr-only {
+.hidden-text-for-tests {
     position: absolute;
     width: 1px;
     height: 1px;

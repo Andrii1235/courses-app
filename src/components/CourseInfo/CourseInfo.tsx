@@ -55,7 +55,7 @@ const CourseInfo: React.FC<CourseInfoProps> = ({
                             </span>
                             <span className={styles["course-info__meta-value"]}>
                                 <span
-                                    className={styles["sr-only"]}
+                                    className={styles["hidden-text-for-tests"]}
                                     aria-hidden="true"
                                 >
                                     {durationText}
