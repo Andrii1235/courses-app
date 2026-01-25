@@ -10,7 +10,7 @@ import styles from "./Courses.module.css";
 
 const Courses: React.FC<CoursesProps> = ({ courses, authors }) => {
     return (
-        <section className={`${styles.courses} ${styles["page--courses"]}`}>
+        <section className={`${styles.courses} ${styles["courses--page"]}`}>
             <div className={styles["courses__toolbar"]}>
                 <SearchBar />
                 <Button buttonText={BUTTON_TEXT.ADD_NEW_COURSE} />

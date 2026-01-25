@@ -23,14 +23,13 @@ const CourseInfo: React.FC<CourseInfoProps> = ({
         : "";
 
     const durationText = getCourseDuration(course?.duration);
+    const [time, unit] = durationText.split(" ");
 
     return (
         <section
-            className={`${styles["course-info"]} ${styles["page--courseInfo"]}`}
+            className={`${styles["course-info"]} ${styles["courseInfo--page"]}`}
         >
-            <h2 className={styles["course-info__title"]}>
-                {course?.title}
-            </h2>
+            <h2 className={styles["course-info__title"]}>{course?.title}</h2>
 
             <div className={styles["course-info__card"]}>
                 <p className={styles["course-info__card-title"]}>
@@ -55,7 +54,14 @@ const CourseInfo: React.FC<CourseInfoProps> = ({
                                 Duration:
                             </span>
                             <span className={styles["course-info__meta-value"]}>
-                                {durationText}
+                                <span
+                                    className={
+                                        styles["course-info__duration-time"]
+                                    }
+                                >
+                                    {time}
+                                </span>{" "}
+                                {unit}
                             </span>
                         </p>
                         <p className={styles["course-info__meta-row"]}>

@@ -1,4 +1,4 @@
-.page--courseInfo {
+.courseInfo--page {
     padding: 54px 0 40px 0;
 }
 
@@ -64,14 +64,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;
-    display: inline;
+    display: inline-block;
 }
 
-.course-info__meta-duration {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: inline-block;
+.course-info__duration-time {
+  font-weight: var(--font-weight-bold);
 }
 
 .course-info__actions {
