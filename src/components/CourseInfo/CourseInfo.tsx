@@ -23,7 +23,7 @@ const CourseInfo: React.FC<CourseInfoProps> = ({
         : "";
 
     const durationText = getCourseDuration(course?.duration);
-    const [time, unit] = durationText.split(" ");
+    const [time = "", unit = ""] = durationText.split(" ");
 
     return (
         <section
@@ -54,6 +54,12 @@ const CourseInfo: React.FC<CourseInfoProps> = ({
                                 Duration:
                             </span>
                             <span className={styles["course-info__meta-value"]}>
+                                <span
+                                    className={styles["sr-only"]}
+                                    aria-hidden="true"
+                                >
+                                    {durationText}
+                                </span>
                                 <span
                                     className={
                                         styles["course-info__duration-time"]
