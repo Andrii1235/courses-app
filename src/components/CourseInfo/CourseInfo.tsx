@@ -10,26 +10,17 @@ import { BUTTON_TEXT } from "../../constants";
 
 import styles from "./CourseInfo.module.css";
 
-const CourseInfo: React.FC<CourseInfoProps> = ({
-    courses,
-    authors,
-    showCourseId,
-    onBack,
-}) => {
-    const course = courses.find((c) => c.id === showCourseId) || null;
+const CourseInfo: React.FC<CourseInfoProps> = ({ course, authors, onBack }) => {
+    const authorsString = resolveAuthors(course, authors).join(", ");
 
-    const authorsString = course
-        ? resolveAuthors(course, authors).join(", ")
-        : "";
-
-    const durationText = getCourseDuration(course?.duration);
+    const durationText = getCourseDuration(course.duration);
     const [time = "", unit = ""] = durationText.split(" ");
 
     return (
         <section
             className={`${styles["course-info"]} ${styles["courseInfo--page"]}`}
         >
-            <h2 className={styles["course-info__title"]}>{course?.title}</h2>
+            <h2 className={styles["course-info__title"]}>{course.title}</h2>
 
             <div className={styles["course-info__card"]}>
                 <p className={styles["course-info__card-title"]}>
@@ -37,7 +28,7 @@ const CourseInfo: React.FC<CourseInfoProps> = ({
                 </p>
                 <div className={styles["course-info__description"]}>
                     <p className={styles["course-info__description-text"]}>
-                        {course?.description}
+                        {course.description}
                     </p>
 
                     <div className={styles["course-info__meta-column"]}>
@@ -46,7 +37,7 @@ const CourseInfo: React.FC<CourseInfoProps> = ({
                                 ID:
                             </span>
                             <span className={styles["course-info__meta-value"]}>
-                                {course?.id}
+                                {course.id}
                             </span>
                         </p>
                         <p className={styles["course-info__meta-row"]}>
@@ -54,12 +45,6 @@ const CourseInfo: React.FC<CourseInfoProps> = ({
                                 Duration:
                             </span>
                             <span className={styles["course-info__meta-value"]}>
-                                <span
-                                    className={styles["hidden-text-for-tests"]}
-                                    aria-hidden="true"
-                                >
-                                    {durationText}
-                                </span>
                                 <span
                                     className={
                                         styles["course-info__duration-time"]
@@ -75,7 +60,7 @@ const CourseInfo: React.FC<CourseInfoProps> = ({
                                 Created:
                             </span>
                             <span className={styles["course-info__meta-value"]}>
-                                {formatCreationDate(course?.creationDate)}
+                                {formatCreationDate(course.creationDate)}
                             </span>
                         </p>
                         <p className={styles["course-info__meta-row"]}>

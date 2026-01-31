@@ -1,5 +1,5 @@
 const getCourseDuration = (durationInMinutes: number | undefined): string => {
-    if (!durationInMinutes) return '';
+    if (!durationInMinutes) return "";
 
     const hours = Math.floor(durationInMinutes / 60);
     const minutes = durationInMinutes % 60;
