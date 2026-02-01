@@ -5,6 +5,7 @@ import Courses from "./components/Courses/Courses";
 import { mockedCoursesList, mockedAuthorsList } from "./constants";
 
 import styles from "./App.module.css";
+import Registration from "./components/Registration/Registration";
 
 function App() {
     const hasCourses = mockedCoursesList.length > 0;
@@ -13,14 +14,15 @@ function App() {
         <div className={styles.app}>
             <Header />
             <main className={styles["app__content"]}>
-                {hasCourses ? (
+                {/* {hasCourses ? (
                     <Courses
                         courses={mockedCoursesList}
                         authors={mockedAuthorsList}
                     />
                 ) : (
                     <EmptyCourseList />
-                )}
+                )} */}
+                <Registration/>
             </main>
         </div>
     );
