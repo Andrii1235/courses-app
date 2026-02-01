@@ -8,6 +8,7 @@ const Button: React.FC<ButtonProps> = ({
     buttonText,
     type = "button",
     className,
+    children,
     ...rest
 }) => {
     const buttonClassName = className
@@ -16,7 +17,7 @@ const Button: React.FC<ButtonProps> = ({
 
     return (
         <button className={buttonClassName} type={type} {...rest}>
-            {buttonText}
+            {children ?? buttonText}
         </button>
     );
 };
