@@ -6,6 +6,7 @@ import { mockedCoursesList, mockedAuthorsList } from "./constants";
 
 import styles from "./App.module.css";
 import Registration from "./components/Registration/Registration";
+import Login from "./components/Login/Login";
 
 function App() {
     const hasCourses = mockedCoursesList.length > 0;
@@ -22,7 +23,7 @@ function App() {
                 ) : (
                     <EmptyCourseList />
                 )} */}
-                <Registration/>
+                <Login/>
             </main>
         </div>
     );
