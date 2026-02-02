@@ -57,4 +57,7 @@ export const BUTTON_TEXT = {
     ADD_NEW_COURSE: "Add New Course",
     SEARCH: "Search",
     LOGIN: "Login",
+    CREATE_AUTHOR: "Create author",
+    CREATE_COURSE: "Create course",
+    CANCEL: "Cancel",
 } as const;

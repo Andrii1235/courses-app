@@ -1,0 +1,450 @@
+import { useEffect, useState } from "react";
+import type { ChangeEvent, FormEvent } from "react";
+import { v4 as uuidv4 } from "uuid";
+
+import type { Author, Course } from "../../constants.types";
+
+import Input from "../../common/Input/Input";
+import Button from "../../common/Button/Button";
+import AuthorItem from "./components/AuthorItem/AuthorItem";
+
+import {
+    BUTTON_TEXT,
+    mockedAuthorsList,
+    mockedCoursesList,
+} from "../../constants";
+import getCourseDuration from "../../helpers/getCourseDuration";
+
+import styles from "./CreateCourse.module.css";
+
+const generateId = () => uuidv4();
+
+const formatDate = (date: Date) => {
+    const day = date.getDate().toString().padStart(2, "0");
+    const month = (date.getMonth() + 1).toString().padStart(2, "0");
+    const year = date.getFullYear().toString();
+
+    return `${day}/${month}/${year}`;
+};
+
+const AUTHORS_STORAGE_KEY = "coursesApp.authors";
+const COURSES_STORAGE_KEY = "coursesApp.courses";
+
+const loadFromStorage = <T,>(key: string, fallback: T): T => {
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw) as T;
+    } catch {
+        return fallback;
+    }
+};
+
+const saveToStorage = (key: string, value: unknown) => {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {
+        console.error(e);
+    }
+};
+
+const CreateCourse: React.FC = () => {
+    const [title, setTitle] = useState("");
+    const [description, setDescription] = useState("");
+    const [duration, setDuration] = useState("");
+    const [authorName, setAuthorName] = useState("");
+
+    const [authors, setAuthors] = useState<Author[]>(() =>
+        loadFromStorage(AUTHORS_STORAGE_KEY, mockedAuthorsList)
+    );
+    const [courseAuthors, setCourseAuthors] = useState<Author[]>([]);
+    const [courses, setCourses] = useState<Course[]>(() =>
+        loadFromStorage(COURSES_STORAGE_KEY, mockedCoursesList)
+    );
+
+    const [errors, setErrors] = useState({
+        title: "",
+        description: "",
+        duration: "",
+        courseAuthors: "",
+        authorName: "",
+    });
+
+    useEffect(() => {
+        saveToStorage(AUTHORS_STORAGE_KEY, authors);
+    }, [authors]);
+
+    useEffect(() => {
+        saveToStorage(COURSES_STORAGE_KEY, courses);
+    }, [courses]);
+
+    const handleDurationChange = (event: ChangeEvent<HTMLInputElement>) => {
+        const onlyDigits = event.target.value.replace(/\D/g, "");
+        setDuration(onlyDigits);
+        if (errors.duration) {
+            setErrors((prev) => ({ ...prev, duration: "" }));
+        }
+    };
+
+    const handleCreateAuthor = () => {
+        if (authorName.trim().length < 2) {
+            setErrors((prev) => ({
+                ...prev,
+                authorName: "Author name is required.",
+            }));
+            return;
+        }
+
+        const newAuthor: Author = {
+            id: generateId(),
+            name: authorName.trim(),
+        };
+
+        setAuthors((prev) => [...prev, newAuthor]);
+        setAuthorName("");
+        setErrors((prev) => ({ ...prev, authorName: "" }));
+    };
+
+    const handleAddAuthor = (author: Author) => {
+        setAuthors((prev) => prev.filter((item) => item.id !== author.id));
+        setCourseAuthors((prev) => [...prev, author]);
+        if (errors.courseAuthors) {
+            setErrors((prev) => ({ ...prev, courseAuthors: "" }));
+        }
+    };
+
+    const handleDeleteAuthor = (author: Author) => {
+        setCourseAuthors((prev) =>
+            prev.filter((item) => item.id !== author.id)
+        );
+        setAuthors((prev) => [...prev, author]);
+    };
+
+    const handleCreateCourse = (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+
+        const nextErrors = {
+            title: title.trim().length >= 2 ? "" : "Title is required.",
+            description:
+                description.trim().length >= 2
+                    ? ""
+                    : "Description is required.",
+            duration: Number(duration) > 0 ? "" : "Duration is required.",
+            courseAuthors:
+                courseAuthors.length > 0 ? "" : "Authors are required.",
+            authorName: errors.authorName,
+        };
+
+        setErrors(nextErrors);
+
+        if (Object.values(nextErrors).some(Boolean)) {
+            return;
+        }
+
+        const newCourse: Course = {
+            id: generateId(),
+            title: title.trim(),
+            description: description.trim(),
+            duration: Number(duration),
+            creationDate: formatDate(new Date()),
+            authors: courseAuthors.map((author) => author.id),
+        };
+
+        setCourses((prev) => [...prev, newCourse]);
+        setTitle("");
+        setDescription("");
+        setDuration("");
+        setAuthors((prev) => [...prev, ...courseAuthors]);
+        setCourseAuthors([]);
+    };
+
+    const durationText =
+        Number(duration) > 0
+            ? getCourseDuration(Number(duration))
+            : "00:00 hours";
+    const [durationTime = "00:00", durationUnit = "hours"] =
+        durationText.split(" ");
+
+    return (
+        <section className={styles["create-course"]}>
+            <h2 className={styles["create-course__title"]}>
+                Course Edit/Create Page
+            </h2>
+
+            <form
+                className={styles["create-course__form"]}
+                onSubmit={handleCreateCourse}
+            >
+                <div className={styles["create-course__card"]}>
+                    <h3 className={styles["create-course__section-title"]}>
+                        Main Info
+                    </h3>
+
+                    <div className={styles["create-course__field"]}>
+                        <Input
+                            labelText="Title"
+                            placeholderText="Input text"
+                            value={title}
+                            onChange={(event) => {
+                                setTitle(event.target.value);
+                                if (errors.title) {
+                                    setErrors((prev) => ({
+                                        ...prev,
+                                        title: "",
+                                    }));
+                                }
+                            }}
+                            className={
+                                errors.title
+                                    ? styles["create-course__input--error"]
+                                    : undefined
+                            }
+                        />
+                        <span className={styles["create-course__error"]}>
+                            {errors.title}
+                        </span>
+                    </div>
+
+                    <div className={styles["create-course__field"]}>
+                        <label
+                            className={styles["create-course__label"]}
+                            htmlFor="description"
+                        >
+                            Description
+                        </label>
+                        <textarea
+                            id="description"
+                            className={`${styles["create-course__textarea"]} ${
+                                errors.description
+                                    ? styles["create-course__textarea--error"]
+                                    : ""
+                            }`}
+                            placeholder="Input text"
+                            value={description}
+                            onChange={(event) => {
+                                setDescription(event.target.value);
+                                if (errors.description) {
+                                    setErrors((prev) => ({
+                                        ...prev,
+                                        description: "",
+                                    }));
+                                }
+                            }}
+                        />
+                        <span className={styles["create-course__error"]}>
+                            {errors.description}
+                        </span>
+                    </div>
+
+                    <div className={styles["create-course__duration"]}>
+                        <h3 className={styles["create-course__section-title"]}>
+                            Duration
+                        </h3>
+                        <div
+                            className={
+                                styles["create-course__duration-field-wrapper"]
+                            }
+                        >
+                            <div
+                                className={
+                                    styles["create-course__duration-field"]
+                                }
+                            >
+                                <Input
+                                    labelText="Duration"
+                                    placeholderText="Input text"
+                                    value={duration}
+                                    inputMode="numeric"
+                                    onChange={handleDurationChange}
+                                    className={`${styles["create-course__duration-input"]} ${
+                                        errors.duration
+                                            ? styles[
+                                                  "create-course__input--error"
+                                              ]
+                                            : ""
+                                    }`}
+                                />
+                                <span
+                                    className={styles["create-course__error"]}
+                                >
+                                    {errors.duration}
+                                </span>
+                            </div>
+                            <div
+                                className={
+                                    styles["create-course__duration-preview"]
+                                }
+                            >
+                                <span
+                                    className={
+                                        styles["create-course__duration-time"]
+                                    }
+                                >
+                                    <span
+                                        className={
+                                            styles[
+                                                "create-course__duration-time-value"
+                                            ]
+                                        }
+                                    >
+                                        {durationTime}
+                                    </span>{" "}
+                                    <span>{durationUnit}</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className={styles["create-course__authors"]}>
+                        <div
+                            className={styles["create-course__authors-section"]}
+                        >
+                            <h3
+                                className={
+                                    styles["create-course__section-title"]
+                                }
+                            >
+                                Authors
+                            </h3>
+                            <div
+                                className={
+                                    styles["create-course__author-create"]
+                                }
+                            >
+                                <div
+                                    className={
+                                        styles["create-course__author-field"]
+                                    }
+                                >
+                                    <Input
+                                        labelText="Author Name"
+                                        placeholderText="Input text"
+                                        value={authorName}
+                                        onChange={(event) => {
+                                            setAuthorName(event.target.value);
+                                            if (errors.authorName) {
+                                                setErrors((prev) => ({
+                                                    ...prev,
+                                                    authorName: "",
+                                                }));
+                                            }
+                                        }}
+                                        className={`${styles[
+                                            "create-course__author-input"
+                                        ]} ${
+                                            errors.authorName
+                                                ? styles[
+                                                      "create-course__input--error"
+                                                  ]
+                                                : ""
+                                        }`}
+                                    />
+                                    <span
+                                        className={styles["create-course__error"]}
+                                    >
+                                        {errors.authorName}
+                                    </span>
+                                </div>
+                                <Button
+                                    type="button"
+                                    buttonText={BUTTON_TEXT.CREATE_AUTHOR}
+                                    onClick={handleCreateAuthor}
+                                    className={
+                                        styles["create-course__author-button"]
+                                    }
+                                />
+                            </div>
+
+                            <div
+                                className={
+                                    styles["create-course__authors-list"]
+                                }
+                            >
+                                <h4
+                                    className={
+                                        styles[
+                                            "create-course__subsection-title"
+                                        ]
+                                    }
+                                >
+                                    Authors List
+                                </h4>
+                                {authors.length === 0 ? (
+                                    <span
+                                        className={
+                                            styles["create-course__empty"]
+                                        }
+                                    >
+                                        Author list is empty
+                                    </span>
+                                ) : (
+                                    authors.map((author) => (
+                                        <AuthorItem
+                                            key={author.id}
+                                            authorName={author.name}
+                                            actionType="add"
+                                            onClick={() =>
+                                                handleAddAuthor(author)
+                                            }
+                                        />
+                                    ))
+                                )}
+                            </div>
+                        </div>
+
+                        <div
+                            className={styles["create-course__course-authors-section"]}
+                        >
+                            <h3
+                                className={
+                                    styles["create-course__section-title"]
+                                }
+                            >
+                                Course Authors
+                            </h3>
+                            {courseAuthors.length === 0 ? (
+                                <span
+                                    className={styles["create-course__empty"]}
+                                >
+                                    Author list is empty
+                                </span>
+                            ) : (
+                                <div
+                                    className={
+                                        styles[
+                                            "create-course__course-authors-list"
+                                        ]
+                                    }
+                                >
+                                    {courseAuthors.map((author) => (
+                                        <AuthorItem
+                                            key={author.id}
+                                            authorName={author.name}
+                                            actionType="delete"
+                                            onClick={() =>
+                                                handleDeleteAuthor(author)
+                                            }
+                                        />
+                                    ))}
+                                </div>
+                            )}
+                            <span className={styles["create-course__error"]}>
+                                {errors.courseAuthors}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div className={styles["create-course__actions"]}>
+                    <Button type="button" buttonText={BUTTON_TEXT.CANCEL} />
+                    <Button
+                        type="submit"
+                        buttonText={BUTTON_TEXT.CREATE_COURSE}
+                    />
+                </div>
+            </form>
+        </section>
+    );
+};
+
+export default CreateCourse;
