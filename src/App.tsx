@@ -8,7 +8,7 @@ import styles from "./App.module.css";
 import CreateCourse from "./components/CreateCourse/CreateCourse";
 
 function App() {
-    const hasCourses = mockedCoursesList.length > 0;
+    // const hasCourses = mockedCoursesList.length > 0;
 
     return (
         <div className={styles.app}>
