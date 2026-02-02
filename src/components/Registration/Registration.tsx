@@ -1,5 +1,3 @@
-import React from "react";
-
 import { useState } from "react";
 
 import Input from "../../common/Input/Input";
@@ -114,7 +112,7 @@ const Registration: React.FC = () => {
                     <div className={styles["registration__actions"]}>
                         <Button
                             type="submit"
-                            buttonText={BUTTON_TEXT.LOGIN}
+                            buttonText={BUTTON_TEXT.REGISTRATION}
                             className={styles["registration__submit"]}
                         />
                         <p className={styles["registration__link"]}>
