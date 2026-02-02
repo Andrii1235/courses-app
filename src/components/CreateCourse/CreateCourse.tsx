@@ -57,7 +57,7 @@ const CreateCourse: React.FC = () => {
     const [authors, setAuthors] = useState<Author[]>(() =>
         loadFromStorage(AUTHORS_STORAGE_KEY, mockedAuthorsList)
     );
-    const [courseAuthors, setCourseAuthors] = useState<Author[]>([]);
+    const [selectedAuthorIds, setSelectedAuthorIds] = useState<string[]>([]);
     const [courses, setCourses] = useState<Course[]>(() =>
         loadFromStorage(COURSES_STORAGE_KEY, mockedCoursesList)
     );
@@ -106,18 +106,16 @@ const CreateCourse: React.FC = () => {
     };
 
     const handleAddAuthor = (author: Author) => {
-        setAuthors((prev) => prev.filter((item) => item.id !== author.id));
-        setCourseAuthors((prev) => [...prev, author]);
+        setSelectedAuthorIds((prev) =>
+            prev.includes(author.id) ? prev : [...prev, author.id]
+        );
         if (errors.courseAuthors) {
             setErrors((prev) => ({ ...prev, courseAuthors: "" }));
         }
     };
 
     const handleDeleteAuthor = (author: Author) => {
-        setCourseAuthors((prev) =>
-            prev.filter((item) => item.id !== author.id)
-        );
-        setAuthors((prev) => [...prev, author]);
+        setSelectedAuthorIds((prev) => prev.filter((id) => id !== author.id));
     };
 
     const handleCreateCourse = (event: FormEvent<HTMLFormElement>) => {
@@ -131,7 +129,7 @@ const CreateCourse: React.FC = () => {
                     : "Description is required.",
             duration: Number(duration) > 0 ? "" : "Duration is required.",
             courseAuthors:
-                courseAuthors.length > 0 ? "" : "Authors are required.",
+                selectedAuthorIds.length > 0 ? "" : "Authors are required.",
             authorName: errors.authorName,
         };
 
@@ -147,15 +145,14 @@ const CreateCourse: React.FC = () => {
             description: description.trim(),
             duration: Number(duration),
             creationDate: formatDate(new Date()),
-            authors: courseAuthors.map((author) => author.id),
+            authors: selectedAuthorIds,
         };
 
         setCourses((prev) => [...prev, newCourse]);
         setTitle("");
         setDescription("");
         setDuration("");
-        setAuthors((prev) => [...prev, ...courseAuthors]);
-        setCourseAuthors([]);
+        setSelectedAuthorIds([]);
     };
 
     const handleCancel = () => {
@@ -170,8 +167,7 @@ const CreateCourse: React.FC = () => {
             courseAuthors: "",
             authorName: "",
         });
-        setAuthors((prev) => [...prev, ...courseAuthors]);
-        setCourseAuthors([]);
+        setSelectedAuthorIds([]);
     };
 
     const durationText =
@@ -180,6 +176,13 @@ const CreateCourse: React.FC = () => {
             : "00:00 hours";
     const [durationTime = "00:00", durationUnit = "hours"] =
         durationText.split(" ");
+
+    const availableAuthors = authors.filter(
+        (author) => !selectedAuthorIds.includes(author.id)
+    );
+    const courseAuthors = authors.filter((author) =>
+        selectedAuthorIds.includes(author.id)
+    );
 
     return (
         <section className={styles["create-course"]}>
@@ -389,7 +392,7 @@ const CreateCourse: React.FC = () => {
                                 >
                                     Authors List
                                 </h4>
-                                {authors.length === 0 ? (
+                                {availableAuthors.length === 0 ? (
                                     <span
                                         className={
                                             styles["create-course__empty"]
@@ -398,7 +401,7 @@ const CreateCourse: React.FC = () => {
                                         Author list is empty
                                     </span>
                                 ) : (
-                                    authors.map((author) => (
+                                    availableAuthors.map((author) => (
                                         <AuthorItem
                                             key={author.id}
                                             authorName={author.name}
