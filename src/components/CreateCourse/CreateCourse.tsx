@@ -32,9 +32,9 @@ const COURSES_STORAGE_KEY = "coursesApp.courses";
 
 const loadFromStorage = <T,>(key: string, fallback: T): T => {
     try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return fallback;
-        return JSON.parse(raw) as T;
+        const item = localStorage.getItem(key);
+        if (!item) return fallback;
+        return JSON.parse(item) as T;
     } catch {
         return fallback;
     }
@@ -154,6 +154,22 @@ const CreateCourse: React.FC = () => {
         setTitle("");
         setDescription("");
         setDuration("");
+        setAuthors((prev) => [...prev, ...courseAuthors]);
+        setCourseAuthors([]);
+    };
+
+    const handleCancel = () => {
+        setTitle("");
+        setDescription("");
+        setDuration("");
+        setAuthorName("");
+        setErrors({
+            title: "",
+            description: "",
+            duration: "",
+            courseAuthors: "",
+            authorName: "",
+        });
         setAuthors((prev) => [...prev, ...courseAuthors]);
         setCourseAuthors([]);
     };
@@ -329,9 +345,11 @@ const CreateCourse: React.FC = () => {
                                                 }));
                                             }
                                         }}
-                                        className={`${styles[
-                                            "create-course__author-input"
-                                        ]} ${
+                                        className={`${
+                                            styles[
+                                                "create-course__author-input"
+                                            ]
+                                        } ${
                                             errors.authorName
                                                 ? styles[
                                                       "create-course__input--error"
@@ -340,7 +358,9 @@ const CreateCourse: React.FC = () => {
                                         }`}
                                     />
                                     <span
-                                        className={styles["create-course__error"]}
+                                        className={
+                                            styles["create-course__error"]
+                                        }
                                     >
                                         {errors.authorName}
                                     </span>
@@ -393,7 +413,9 @@ const CreateCourse: React.FC = () => {
                         </div>
 
                         <div
-                            className={styles["create-course__course-authors-section"]}
+                            className={
+                                styles["create-course__course-authors-section"]
+                            }
                         >
                             <h3
                                 className={
@@ -436,7 +458,11 @@ const CreateCourse: React.FC = () => {
                 </div>
 
                 <div className={styles["create-course__actions"]}>
-                    <Button type="button" buttonText={BUTTON_TEXT.CANCEL} />
+                    <Button
+                        type="button"
+                        buttonText={BUTTON_TEXT.CANCEL}
+                        onClick={handleCancel}
+                    />
                     <Button
                         type="submit"
                         buttonText={BUTTON_TEXT.CREATE_COURSE}
