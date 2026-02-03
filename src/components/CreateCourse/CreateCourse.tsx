@@ -8,6 +8,8 @@ import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
 import AuthorItem from "../AuthorItem/AuthorItem";
 
+import { CreateCourseProps } from "./CreateCourse.types";
+
 import {
     BUTTON_TEXT,
     mockedAuthorsList,
@@ -16,7 +18,7 @@ import {
 import getCourseDuration from "../../helpers/getCourseDuration";
 
 import styles from "./CreateCourse.module.css";
-import { CreateCourseProps } from "./CreateCourse.types";
+
 
 const generateId = () => uuidv4();
 
@@ -400,26 +402,32 @@ const CreateCourse: React.FC<CreateCourseProps> = ({ onCancel }) => {
                                 >
                                     Authors List
                                 </h4>
-                                {availableAuthors.length === 0 ? (
-                                    <span
-                                        className={
-                                            styles["create-course__empty"]
-                                        }
-                                    >
-                                        Author list is empty
-                                    </span>
-                                ) : (
-                                    availableAuthors.map((author) => (
-                                        <AuthorItem
-                                            key={author.id}
-                                            authorName={author.name}
-                                            actionType="add"
-                                            onClick={() =>
-                                                handleAddAuthor(author.id)
+                                <div
+                                    className={
+                                        styles["create-course__authors-items"]
+                                    }
+                                >
+                                    {availableAuthors.length === 0 ? (
+                                        <span
+                                            className={
+                                                styles["create-course__empty"]
                                             }
-                                        />
-                                    ))
-                                )}
+                                        >
+                                            Author list is empty
+                                        </span>
+                                    ) : (
+                                        availableAuthors.map((author) => (
+                                            <AuthorItem
+                                                key={author.id}
+                                                authorName={author.name}
+                                                actionType="add"
+                                                onClick={() =>
+                                                    handleAddAuthor(author.id)
+                                                }
+                                            />
+                                        ))
+                                    )}
+                                </div>
                             </div>
                         </div>
 
@@ -449,16 +457,26 @@ const CreateCourse: React.FC<CreateCourseProps> = ({ onCancel }) => {
                                         ]
                                     }
                                 >
-                                    {courseAuthors.map((author) => (
-                                        <AuthorItem
-                                            key={author.id}
-                                            authorName={author.name}
-                                            actionType="delete"
-                                            onClick={() =>
-                                                handleDeleteAuthor(author.id)
-                                            }
-                                        />
-                                    ))}
+                                    <div
+                                        className={
+                                            styles[
+                                                "create-course__course-authors-items"
+                                            ]
+                                        }
+                                    >
+                                        {courseAuthors.map((author) => (
+                                            <AuthorItem
+                                                key={author.id}
+                                                authorName={author.name}
+                                                actionType="delete"
+                                                onClick={() =>
+                                                    handleDeleteAuthor(
+                                                        author.id
+                                                    )
+                                                }
+                                            />
+                                        ))}
+                                    </div>
                                 </div>
                             )}
                             <span className={styles["create-course__error"]}>

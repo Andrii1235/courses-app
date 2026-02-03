@@ -1,15 +1,12 @@
 import Input from "../../../../common/Input/Input";
 import Button from "../../../../common/Button/Button";
 
+import { SearchBarProps } from "./SearchBar.types";
+
 import { BUTTON_TEXT } from "../../../../constants";
 
 import styles from "./SearchBar.module.css";
 
-interface SearchBarProps {
-    value: string;
-    onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
-    onSearch: () => void;
-}
 
 const SearchBar: React.FC<SearchBarProps> = ({ value, onChange, onSearch }) => {
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {

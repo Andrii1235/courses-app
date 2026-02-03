@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import CourseCard from "./components/CourseCard/CourseCard";
-import SearchBar from "./components/SearchBar (extra task)/SearchBar";
+import SearchBar from "./components/SearchBar/SearchBar";
 import Button from "../../common/Button/Button";
 
 import { CoursesProps } from "./Courses.types";

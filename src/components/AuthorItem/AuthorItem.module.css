@@ -8,6 +8,8 @@
 .author-item__name {
     color: var(--color-text-dark);
     line-height: 1.25;
+    max-width: 120px;
+    word-break: break-word;
 }
 
 .author-item__button {

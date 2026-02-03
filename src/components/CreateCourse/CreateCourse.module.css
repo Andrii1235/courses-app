@@ -164,6 +164,16 @@
     gap: 16px;
 }
 
+.create-course__authors-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100px;
+    overflow-y: auto;
+    padding-right: 4px;
+    width: fit-content;
+}
+
 .create-course__course-authors-section {
     flex: 1 1 25%;
     display: flex;
@@ -175,6 +185,16 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+.create-course__course-authors-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100px;
+    overflow-y: auto;
+    padding-right: 4px;
+    width: fit-content;
 }
 
 create-course__course-authors-section{
