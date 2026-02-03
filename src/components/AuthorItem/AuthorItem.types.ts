@@ -1,5 +1,7 @@
 export interface AuthorItemProps {
-    authorName: string;
-    actionType: "add" | "delete";
-    onClick?: () => void;
+    id: string;
+    authorName?: string;
+    name?: string;
+    buttonText: string;
+    onButtonClick?: (id: string) => void;
 }

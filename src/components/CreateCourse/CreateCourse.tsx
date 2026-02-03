@@ -48,7 +48,11 @@ const saveToStorage = (key: string, value: unknown) => {
     }
 };
 
-const CreateCourse: React.FC = () => {
+interface CreateCourseProps {
+    onCancel?: () => void;
+}
+
+const CreateCourse: React.FC<CreateCourseProps> = ({ onCancel }) => {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [duration, setDuration] = useState("");
@@ -90,7 +94,7 @@ const CreateCourse: React.FC = () => {
         if (authorName.trim().length < 2) {
             setErrors((prev) => ({
                 ...prev,
-                authorName: "Author name is required.",
+                authorName: "Author name should be at least 2 characters.",
             }));
             return;
         }
@@ -105,28 +109,31 @@ const CreateCourse: React.FC = () => {
         setErrors((prev) => ({ ...prev, authorName: "" }));
     };
 
-    const handleAddAuthor = (author: Author) => {
+    const handleAddAuthor = (authorId: string) => {
         setSelectedAuthorIds((prev) =>
-            prev.includes(author.id) ? prev : [...prev, author.id]
+            prev.includes(authorId) ? prev : [...prev, authorId]
         );
         if (errors.courseAuthors) {
             setErrors((prev) => ({ ...prev, courseAuthors: "" }));
         }
     };
 
-    const handleDeleteAuthor = (author: Author) => {
-        setSelectedAuthorIds((prev) => prev.filter((id) => id !== author.id));
+    const handleDeleteAuthor = (authorId: string) => {
+        setSelectedAuthorIds((prev) => prev.filter((id) => id !== authorId));
     };
 
     const handleCreateCourse = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
         const nextErrors = {
-            title: title.trim().length >= 2 ? "" : "Title is required.",
+            title:
+                title.trim().length >= 2
+                    ? ""
+                    : "Title is required and should be at least 2 characters.",
             description:
                 description.trim().length >= 2
                     ? ""
-                    : "Description is required.",
+                    : "Description is required and should be at least 2 characters.",
             duration: Number(duration) > 0 ? "" : "Duration is required.",
             courseAuthors:
                 selectedAuthorIds.length > 0 ? "" : "Authors are required.",
@@ -168,14 +175,13 @@ const CreateCourse: React.FC = () => {
             authorName: "",
         });
         setSelectedAuthorIds([]);
+        onCancel?.();
     };
 
     const durationText =
         Number(duration) > 0
             ? getCourseDuration(Number(duration))
             : "00:00 hours";
-    const [durationTime = "00:00", durationUnit = "hours"] =
-        durationText.split(" ");
 
     const availableAuthors = authors.filter(
         (author) => !selectedAuthorIds.includes(author.id)
@@ -299,16 +305,7 @@ const CreateCourse: React.FC = () => {
                                         styles["create-course__duration-time"]
                                     }
                                 >
-                                    <span
-                                        className={
-                                            styles[
-                                                "create-course__duration-time-value"
-                                            ]
-                                        }
-                                    >
-                                        {durationTime}
-                                    </span>{" "}
-                                    <span>{durationUnit}</span>
+                                    {durationText}
                                 </span>
                             </div>
                         </div>
@@ -404,11 +401,10 @@ const CreateCourse: React.FC = () => {
                                     availableAuthors.map((author) => (
                                         <AuthorItem
                                             key={author.id}
+                                            id={author.id}
                                             authorName={author.name}
-                                            actionType="add"
-                                            onClick={() =>
-                                                handleAddAuthor(author)
-                                            }
+                                            buttonText="Add author"
+                                            onButtonClick={handleAddAuthor}
                                         />
                                     ))
                                 )}
@@ -444,11 +440,10 @@ const CreateCourse: React.FC = () => {
                                     {courseAuthors.map((author) => (
                                         <AuthorItem
                                             key={author.id}
+                                            id={author.id}
                                             authorName={author.name}
-                                            actionType="delete"
-                                            onClick={() =>
-                                                handleDeleteAuthor(author)
-                                            }
+                                            buttonText="Delete author"
+                                            onButtonClick={handleDeleteAuthor}
                                         />
                                     ))}
                                 </div>
