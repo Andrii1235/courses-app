@@ -53,10 +53,9 @@ interface CreateCourseProps {
     onCancelClick?: () => void;
 }
 
-const CreateCourse: React.FC<CreateCourseProps> = ({
-    onCancel,
-    onCancelClick,
-}) => {
+const CreateCourse: React.FC<CreateCourseProps> = (props) => {
+    throw new Error(JSON.stringify(props));
+
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [duration, setDuration] = useState("");
@@ -182,8 +181,6 @@ const CreateCourse: React.FC<CreateCourseProps> = ({
             authorName: "",
         });
         setSelectedAuthorIds([]);
-        onCancel?.();
-        onCancelClick?.();
     };
 
     const durationText =
