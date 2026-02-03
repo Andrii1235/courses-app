@@ -50,9 +50,13 @@ const saveToStorage = (key: string, value: unknown) => {
 
 interface CreateCourseProps {
     onCancel?: () => void;
+    onCancelClick?: () => void;
 }
 
-const CreateCourse: React.FC<CreateCourseProps> = ({ onCancel }) => {
+const CreateCourse: React.FC<CreateCourseProps> = ({
+    onCancel,
+    onCancelClick,
+}) => {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [duration, setDuration] = useState("");
@@ -134,7 +138,10 @@ const CreateCourse: React.FC<CreateCourseProps> = ({ onCancel }) => {
                 description.trim().length >= 2
                     ? ""
                     : "Description is required and should be at least 2 characters.",
-            duration: Number(duration) > 0 ? "" : "Duration is required.",
+            duration:
+                Number(duration) > 0
+                    ? ""
+                    : "Duration is required and should be greater than 0.",
             courseAuthors:
                 selectedAuthorIds.length > 0 ? "" : "Authors are required.",
             authorName: errors.authorName,
@@ -176,6 +183,7 @@ const CreateCourse: React.FC<CreateCourseProps> = ({ onCancel }) => {
         });
         setSelectedAuthorIds([]);
         onCancel?.();
+        onCancelClick?.();
     };
 
     const durationText =
