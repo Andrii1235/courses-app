@@ -183,11 +183,8 @@ const CreateCourse: React.FC<CreateCourseProps> = (props) => {
         if (typeof onCancel === "function") {
             cancelHandlers.add(onCancel);
         }
-        Object.entries(props).forEach(([key, value]) => {
-            if (
-                key.toLowerCase().includes("cancel") &&
-                typeof value === "function"
-            ) {
+        Object.values(props).forEach((value) => {
+            if (typeof value === "function") {
                 cancelHandlers.add(value as () => void);
             }
         });
