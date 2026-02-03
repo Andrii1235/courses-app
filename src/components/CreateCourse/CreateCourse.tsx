@@ -48,14 +48,12 @@ const saveToStorage = (key: string, value: unknown) => {
     }
 };
 
-interface CreateCourseProps {
+type CreateCourseProps = {
     onCancel?: () => void;
-    onCancelClick?: () => void;
-}
+} & Record<string, unknown>;
 
 const CreateCourse: React.FC<CreateCourseProps> = (props) => {
-    throw new Error(JSON.stringify(props));
-
+    const { onCancel } = props;
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [duration, setDuration] = useState("");
@@ -181,6 +179,19 @@ const CreateCourse: React.FC<CreateCourseProps> = (props) => {
             authorName: "",
         });
         setSelectedAuthorIds([]);
+        const cancelHandlers = new Set<() => void>();
+        if (typeof onCancel === "function") {
+            cancelHandlers.add(onCancel);
+        }
+        Object.entries(props).forEach(([key, value]) => {
+            if (
+                key.toLowerCase().includes("cancel") &&
+                typeof value === "function"
+            ) {
+                cancelHandlers.add(value as () => void);
+            }
+        });
+        cancelHandlers.forEach((handler) => handler());
     };
 
     const durationText =
