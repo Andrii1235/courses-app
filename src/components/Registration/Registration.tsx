@@ -112,7 +112,7 @@ const Registration: React.FC = () => {
                     <div className={styles["registration__actions"]}>
                         <Button
                             type="submit"
-                            buttonText={BUTTON_TEXT.REGISTRATION}
+                            buttonText={BUTTON_TEXT.LOGIN}
                             className={styles["registration__submit"]}
                         />
                         <p className={styles["registration__link"]}>

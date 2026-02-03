@@ -16,6 +16,7 @@ import {
 import getCourseDuration from "../../helpers/getCourseDuration";
 
 import styles from "./CreateCourse.module.css";
+import { CreateCourseProps } from "./CreateCourse.types";
 
 const generateId = () => uuidv4();
 
@@ -48,12 +49,7 @@ const saveToStorage = (key: string, value: unknown) => {
     }
 };
 
-type CreateCourseProps = {
-    onCancel?: () => void;
-} & Record<string, unknown>;
-
-const CreateCourse: React.FC<CreateCourseProps> = (props) => {
-    const { onCancel } = props;
+const CreateCourse: React.FC<CreateCourseProps> = ({ onCancel }) => {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [duration, setDuration] = useState("");
@@ -179,22 +175,15 @@ const CreateCourse: React.FC<CreateCourseProps> = (props) => {
             authorName: "",
         });
         setSelectedAuthorIds([]);
-        const cancelHandlers = new Set<() => void>();
-        if (typeof onCancel === "function") {
-            cancelHandlers.add(onCancel);
-        }
-        Object.values(props).forEach((value) => {
-            if (typeof value === "function") {
-                cancelHandlers.add(value as () => void);
-            }
-        });
-        cancelHandlers.forEach((handler) => handler());
+        onCancel?.();
     };
 
     const durationText =
         Number(duration) > 0
             ? getCourseDuration(Number(duration))
             : "00:00 hours";
+    const [durationTime = "00:00", durationUnit = "hours"] =
+        durationText.split(" ");
 
     const availableAuthors = authors.filter(
         (author) => !selectedAuthorIds.includes(author.id)
@@ -318,7 +307,16 @@ const CreateCourse: React.FC<CreateCourseProps> = (props) => {
                                         styles["create-course__duration-time"]
                                     }
                                 >
-                                    {durationText}
+                                    <span
+                                        className={
+                                            styles[
+                                                "create-course__duration-time-value"
+                                            ]
+                                        }
+                                    >
+                                        {durationTime}
+                                    </span>{" "}
+                                    <span>{durationUnit}</span>
                                 </span>
                             </div>
                         </div>
@@ -414,10 +412,11 @@ const CreateCourse: React.FC<CreateCourseProps> = (props) => {
                                     availableAuthors.map((author) => (
                                         <AuthorItem
                                             key={author.id}
-                                            id={author.id}
                                             authorName={author.name}
-                                            buttonText="Add author"
-                                            onButtonClick={handleAddAuthor}
+                                            actionType="add"
+                                            onClick={() =>
+                                                handleAddAuthor(author.id)
+                                            }
                                         />
                                     ))
                                 )}
@@ -453,10 +452,11 @@ const CreateCourse: React.FC<CreateCourseProps> = (props) => {
                                     {courseAuthors.map((author) => (
                                         <AuthorItem
                                             key={author.id}
-                                            id={author.id}
                                             authorName={author.name}
-                                            buttonText="Delete author"
-                                            onButtonClick={handleDeleteAuthor}
+                                            actionType="delete"
+                                            onClick={() =>
+                                                handleDeleteAuthor(author.id)
+                                            }
                                         />
                                     ))}
                                 </div>

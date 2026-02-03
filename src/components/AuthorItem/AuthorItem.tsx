@@ -3,29 +3,31 @@ import Button from "../../common/Button/Button";
 import { AuthorItemProps } from "./AuthorItem.types";
 
 import styles from "./AuthorItem.module.css";
+import addIcon from "../../assets/authorItem_buttons/add_button_icon.svg";
+import deleteIcon from "../../assets/authorItem_buttons/delete_button_icon.svg";
 
 const AuthorItem: React.FC<AuthorItemProps> = ({
-    id,
     authorName,
-    name,
-    author,
-    buttonText,
-    onButtonClick,
+    actionType,
+    onClick,
 }) => {
-    const resolvedId = id ?? author?.id;
-    const displayName = authorName ?? name ?? author?.name ?? "";
+    const buttonLabel = actionType === "add" ? "Add author" : "Delete author";
+    const iconSrc = actionType === "add" ? addIcon : deleteIcon;
+
     return (
         <div className={styles["author-item"]}>
-            <span className={styles["author-item__name"]}>{displayName}</span>
+            <span className={styles["author-item__name"]}>{authorName}</span>
             <Button
-                onClick={() => {
-                    if (resolvedId) {
-                        onButtonClick?.(resolvedId);
-                    }
-                }}
+                onClick={onClick}
                 className={styles["author-item__button"]}
+                aria-label={buttonLabel}
+                title={buttonLabel}
             >
-                {buttonText}
+                <img
+                    src={iconSrc}
+                    alt=""
+                    className={styles["author-item__icon"]}
+                />
             </Button>
         </div>
     );
