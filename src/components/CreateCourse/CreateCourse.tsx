@@ -1,69 +1,34 @@
-import { useEffect, useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 import type { Author, Course } from "../../constants.types";
 
-import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
+import Input from "../../common/Input/Input";
 import AuthorItem from "../AuthorItem/AuthorItem";
 
-import { CreateCourseProps } from "./CreateCourse.types";
-
-import {
-    BUTTON_TEXT,
-    mockedAuthorsList,
-    mockedCoursesList,
-} from "../../constants";
+import { BUTTON_TEXT } from "../../constants";
+import formatDate from "../../helpers/formatDate";
 import getCourseDuration from "../../helpers/getCourseDuration";
 
+import { CreateCourseProps } from "./CreateCourse.types";
 import styles from "./CreateCourse.module.css";
 
 
 const generateId = () => uuidv4();
 
-const formatDate = (date: Date) => {
-    const day = date.getDate().toString().padStart(2, "0");
-    const month = (date.getMonth() + 1).toString().padStart(2, "0");
-    const year = date.getFullYear().toString();
-
-    return `${day}/${month}/${year}`;
-};
-
-const AUTHORS_STORAGE_KEY = "coursesApp.authors";
-const COURSES_STORAGE_KEY = "coursesApp.courses";
-
-const loadFromStorage = <T,>(key: string, fallback: T): T => {
-    try {
-        const item = localStorage.getItem(key);
-        if (!item) return fallback;
-        return JSON.parse(item) as T;
-    } catch {
-        return fallback;
-    }
-};
-
-const saveToStorage = (key: string, value: unknown) => {
-    try {
-        localStorage.setItem(key, JSON.stringify(value));
-    } catch (e) {
-        console.error(e);
-    }
-};
-
-const CreateCourse: React.FC<CreateCourseProps> = ({ onCancel }) => {
+const CreateCourse: React.FC<CreateCourseProps> = ({
+    authors,
+    setAuthors,
+    onCreateCourse,
+    onCancel,
+}) => {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [duration, setDuration] = useState("");
     const [authorName, setAuthorName] = useState("");
 
-    const [authors, setAuthors] = useState<Author[]>(() =>
-        loadFromStorage(AUTHORS_STORAGE_KEY, mockedAuthorsList)
-    );
     const [selectedAuthorIds, setSelectedAuthorIds] = useState<string[]>([]);
-    const [courses, setCourses] = useState<Course[]>(() =>
-        loadFromStorage(COURSES_STORAGE_KEY, mockedCoursesList)
-    );
 
     const [errors, setErrors] = useState({
         title: "",
@@ -72,14 +37,6 @@ const CreateCourse: React.FC<CreateCourseProps> = ({ onCancel }) => {
         courseAuthors: "",
         authorName: "",
     });
-
-    useEffect(() => {
-        saveToStorage(AUTHORS_STORAGE_KEY, authors);
-    }, [authors]);
-
-    useEffect(() => {
-        saveToStorage(COURSES_STORAGE_KEY, courses);
-    }, [courses]);
 
     const handleDurationChange = (event: ChangeEvent<HTMLInputElement>) => {
         const onlyDigits = event.target.value.replace(/\D/g, "");
@@ -144,7 +101,11 @@ const CreateCourse: React.FC<CreateCourseProps> = ({ onCancel }) => {
 
         setErrors(nextErrors);
 
-        if (Object.values(nextErrors).some(Boolean)) {
+        if (
+            Object.entries(nextErrors).some(
+                ([key, value]) => key !== "authorName" && Boolean(value)
+            )
+        ) {
             return;
         }
 
@@ -157,7 +118,7 @@ const CreateCourse: React.FC<CreateCourseProps> = ({ onCancel }) => {
             authors: selectedAuthorIds,
         };
 
-        setCourses((prev) => [...prev, newCourse]);
+        onCreateCourse(newCourse);
         setTitle("");
         setDescription("");
         setDuration("");

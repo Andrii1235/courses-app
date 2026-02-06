@@ -62,3 +62,8 @@ export const BUTTON_TEXT = {
     CREATE_COURSE: "Create course",
     CANCEL: "Cancel",
 } as const;
+
+export const STORAGE_KEYS = {
+    AUTHORS: "coursesApp.authors",
+    COURSES: "coursesApp.courses",
+} as const;
