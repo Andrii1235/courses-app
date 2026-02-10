@@ -5,7 +5,7 @@ import type { Author, Course } from "../../constants.types";
 
 import Button from "../../common/Button/Button";
 import Input from "../../common/Input/Input";
-import AuthorItem from "../AuthorItem/AuthorItem";
+import AuthorItem from "./components/AuthorItem/AuthorItem";
 
 import { BUTTON_TEXT } from "../../constants";
 import formatDate from "../../helpers/formatDate";
