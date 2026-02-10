@@ -26,7 +26,7 @@ export default {
   },
 
   transformIgnorePatterns: [
-    "node_modules/(?!(hex-rgb))"
+    "node_modules/(?!(hex-rgb|uuid))"
   ],
   setupFilesAfterEnv: ['<rootDir>/src/setupTests.ts'],
 

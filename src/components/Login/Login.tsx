@@ -1,0 +1,108 @@
+import { useState } from "react";
+
+import Input from "../../common/Input/Input";
+import Button from "../../common/Button/Button";
+
+import { BUTTON_TEXT } from "../../constants";
+
+import styles from "./Login.module.css";
+
+const Login: React.FC = () => {
+    const [values, setValues] = useState({
+        email: "",
+        password: "",
+    });
+    const [errors, setErrors] = useState({
+        email: "",
+        password: "",
+    });
+
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = event.target;
+
+        setValues((prev) => ({ ...prev, [name]: value }));
+        if (errors[name as keyof typeof errors]) {
+            setErrors((prev) => ({ ...prev, [name]: "" }));
+        }
+    };
+
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+
+        const nextErrors = {
+            email: values.email.trim() ? "" : "Email is required.",
+            password: values.password.trim() ? "" : "Password is required.",
+        };
+
+        setErrors(nextErrors);
+
+        if (Object.values(nextErrors).some(Boolean)) {
+            return;
+        }
+    };
+
+    return (
+        <section className={styles.login}>
+            <h2 className={styles["login__title"]}>Login</h2>
+            <div className={styles["login__card"]}>
+                <form
+                    className={styles["login__form"]}
+                    onSubmit={handleSubmit}
+                    noValidate
+                >
+                    <div className={styles["login__field"]}>
+                        <Input
+                            labelText="Email"
+                            placeholderText="Input text"
+                            name="email"
+                            type="email"
+                            value={values.email}
+                            onChange={handleChange}
+                            className={
+                                errors.email
+                                    ? styles["login__input--error"]
+                                    : undefined
+                            }
+                        />
+                        <span className={styles["login__error"]}>
+                            {errors.email}
+                        </span>
+                    </div>
+
+                    <div className={styles["login__field"]}>
+                        <Input
+                            labelText="Password"
+                            placeholderText="Input text"
+                            name="password"
+                            type="password"
+                            value={values.password}
+                            onChange={handleChange}
+                            className={
+                                errors.password
+                                    ? styles["login__input--error"]
+                                    : undefined
+                            }
+                        />
+                        <span className={styles["login__error"]}>
+                            {errors.password}
+                        </span>
+                    </div>
+
+                    <div className={styles["login__actions"]}>
+                        <Button
+                            type="submit"
+                            buttonText={BUTTON_TEXT.LOGIN}
+                            className={styles["login__submit"]}
+                        />
+                        <p className={styles["login__link"]}>
+                            If you don't have an account you may{" "}
+                            <a href="/registration">Registration</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    );
+};
+
+export default Login;
