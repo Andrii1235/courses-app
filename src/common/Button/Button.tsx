@@ -7,11 +7,17 @@ import styles from "./Button.module.css";
 const Button: React.FC<ButtonProps> = ({
     buttonText,
     type = "button",
+    className,
+    children,
     ...rest
 }) => {
+    const buttonClassName = className
+        ? `${styles.button} ${className}`
+        : styles.button;
+
     return (
-        <button className={styles.button} type={type} {...rest}>
-            {buttonText}
+        <button className={buttonClassName} type={type} {...rest}>
+            {children ?? buttonText}
         </button>
     );
 };

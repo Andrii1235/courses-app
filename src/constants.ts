@@ -56,4 +56,14 @@ export const BUTTON_TEXT = {
     BACK: "Back",
     ADD_NEW_COURSE: "Add New Course",
     SEARCH: "Search",
+    LOGIN: "Login",
+    REGISTRATION: "Register",
+    CREATE_AUTHOR: "Create author",
+    CREATE_COURSE: "Create course",
+    CANCEL: "Cancel",
+} as const;
+
+export const STORAGE_KEYS = {
+    AUTHORS: "coursesApp.authors",
+    COURSES: "coursesApp.courses",
 } as const;
