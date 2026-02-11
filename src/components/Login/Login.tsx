@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
@@ -96,7 +97,7 @@ const Login: React.FC = () => {
                         />
                         <p className={styles["login__link"]}>
                             If you don't have an account you may{" "}
-                            <a href="/registration">Registration</a>
+                            <Link to="/registration">Registration</Link>
                         </p>
                     </div>
                 </form>

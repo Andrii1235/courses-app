@@ -10,7 +10,7 @@ import { BUTTON_TEXT } from "../../constants";
 
 import styles from "./Courses.module.css";
 
-const Courses: React.FC<CoursesProps> = ({ courses, authors }) => {
+const Courses: React.FC<CoursesProps> = ({ courses, authors, onAddCourse }) => {
     const [searchValue, setSearchValue] = useState("");
     const [appliedQuery, setAppliedQuery] = useState("");
 
@@ -41,7 +41,10 @@ const Courses: React.FC<CoursesProps> = ({ courses, authors }) => {
                     onChange={handleSearchChange}
                     onSearch={handleSearch}
                 />
-                <Button buttonText={BUTTON_TEXT.ADD_NEW_COURSE} />
+                <Button
+                    buttonText={BUTTON_TEXT.ADD_NEW_COURSE}
+                    onClick={onAddCourse}
+                />
             </div>
 
             <div className={styles["courses__list"]}>
