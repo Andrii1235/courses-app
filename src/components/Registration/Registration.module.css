@@ -49,11 +49,18 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 38px;
+    gap: 5px;
 }
 
 .registration__submit {
     width: 100%;
+}
+
+.registration__request-error {
+    width: 100%;
+    min-height: 28px;
+    color: #ff0000;
+    line-height: 1.25;
 }
 
 .registration__link {
