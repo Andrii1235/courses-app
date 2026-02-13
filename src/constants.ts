@@ -66,4 +66,5 @@ export const BUTTON_TEXT = {
 export const STORAGE_KEYS = {
     AUTHORS: "coursesApp.authors",
     COURSES: "coursesApp.courses",
+    TOKEN: "coursesApp.token",
 } as const;
