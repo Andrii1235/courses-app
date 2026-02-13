@@ -10,7 +10,11 @@ import { BUTTON_TEXT } from "../../../../constants";
 
 import styles from "./CourseCard.module.css";
 
-const CourseCard: React.FC<CourseCardProps> = ({ course, authors }) => {
+const CourseCard: React.FC<CourseCardProps> = ({
+    course,
+    authors,
+    onShowCourse,
+}) => {
     const authorsString = resolveAuthors(course, authors).join(", ");
 
     return (
@@ -55,7 +59,10 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, authors }) => {
                     </div>
 
                     <div className={styles["course-card__button-wrapper"]}>
-                        <Button buttonText={BUTTON_TEXT.SHOW_COURSE} />
+                        <Button
+                            buttonText={BUTTON_TEXT.SHOW_COURSE}
+                            onClick={() => onShowCourse?.(course.id)}
+                        />
                     </div>
                 </div>
             </div>

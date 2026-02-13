@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import CourseCard from "./components/CourseCard/CourseCard";
 import SearchBar from "./components/SearchBar/SearchBar";
@@ -11,6 +12,7 @@ import { BUTTON_TEXT } from "../../constants";
 import styles from "./Courses.module.css";
 
 const Courses: React.FC<CoursesProps> = ({ courses, authors, onAddCourse }) => {
+    const navigate = useNavigate();
     const [searchValue, setSearchValue] = useState("");
     const [appliedQuery, setAppliedQuery] = useState("");
 
@@ -53,6 +55,9 @@ const Courses: React.FC<CoursesProps> = ({ courses, authors, onAddCourse }) => {
                         key={course.id}
                         course={course}
                         authors={authors}
+                        onShowCourse={(courseId) =>
+                            navigate(`/courses/${courseId}`)
+                        }
                     />
                 ))}
             </div>

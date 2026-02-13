@@ -7,6 +7,15 @@
     flex-direction: column;
 }
 
+.course-info__empty-state {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+}
+
 .course-info__title {
     font-size: var(--font-size-h3);
     font-weight: var(--font-weight-bold);
