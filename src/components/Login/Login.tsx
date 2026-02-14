@@ -4,11 +4,12 @@ import { Link, useNavigate } from "react-router-dom";
 import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
 
-import { BUTTON_TEXT, STORAGE_KEYS } from "../../constants";
+import { BUTTON_TEXT } from "../../constants";
+import type { LoginProps } from "./Login.types";
 
 import styles from "./Login.module.css";
 
-const Login: React.FC = () => {
+const Login: React.FC<LoginProps> = ({ onLogin }) => {
     const navigate = useNavigate();
     const [values, setValues] = useState({
         email: "",
@@ -74,7 +75,7 @@ const Login: React.FC = () => {
             }
 
             if (typeof result.result === "string" && result.result.trim()) {
-                localStorage.setItem(STORAGE_KEYS.TOKEN, result.result);
+                onLogin(result.result);
                 navigate("/courses");
                 return;
             }
