@@ -5,6 +5,7 @@ import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
 
 import { BUTTON_TEXT } from "../../constants";
+import { loginUser } from "../../services/auth";
 import type { LoginProps } from "./Login.types";
 
 import styles from "./Login.module.css";
@@ -52,37 +53,18 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
         setRequestError("");
 
         try {
-            const response = await fetch("http://localhost:4000/login", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    email: values.email.trim(),
-                    password: values.password,
-                }),
+            const token = await loginUser({
+                email: values.email.trim(),
+                password: values.password,
             });
-
-            const result = await response.json();
-
-            if (!response.ok || !result.successful) {
-                const apiError =
-                    Array.isArray(result.errors) && result.errors.length > 0
-                        ? result.errors[0]
-                        : "Login failed.";
-                setRequestError(apiError);
-                return;
-            }
-
-            if (typeof result.result === "string" && result.result.trim()) {
-                onLogin(result.result);
-                navigate("/courses");
-                return;
-            }
-
-            setRequestError("Token was not received.");
-        } catch {
-            setRequestError("Server is unavailable.");
+            onLogin(token);
+            navigate("/courses");
+        } catch (error) {
+            setRequestError(
+                error instanceof Error
+                    ? error.message
+                    : "Server is unavailable."
+            );
         } finally {
             setIsSubmitting(false);
         }

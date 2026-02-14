@@ -5,6 +5,7 @@ import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
 
 import { BUTTON_TEXT } from "../../constants";
+import { registerUser } from "../../services/auth";
 
 import styles from "./Registration.module.css";
 
@@ -54,32 +55,18 @@ const Registration: React.FC = () => {
         setRequestError("");
 
         try {
-            const response = await fetch("http://localhost:4000/register", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    name: values.name.trim(),
-                    email: values.email.trim(),
-                    password: values.password,
-                }),
+            await registerUser({
+                name: values.name.trim(),
+                email: values.email.trim(),
+                password: values.password,
             });
-
-            const result = await response.json();
-
-            if (!response.ok || !result.successful) {
-                const apiError =
-                    Array.isArray(result.errors) && result.errors.length > 0
-                        ? result.errors[0]
-                        : "Registration failed.";
-                setRequestError(apiError);
-                return;
-            }
-
             navigate("/login");
-        } catch {
-            setRequestError("Server is unavailable.");
+        } catch (error) {
+            setRequestError(
+                error instanceof Error
+                    ? error.message
+                    : "Server is unavailable."
+            );
         } finally {
             setIsSubmitting(false);
         }
