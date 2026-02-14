@@ -14,3 +14,15 @@
     padding: 0 32px;
     margin: 0 auto;
 }
+
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.header__user-name {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-dark);
+}

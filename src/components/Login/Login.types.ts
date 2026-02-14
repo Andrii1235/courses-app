@@ -1,3 +1,3 @@
 export interface LoginProps {
-    onLogin: (token: string) => void;
+    onLogin: (token: string, userName: string) => void;
 }

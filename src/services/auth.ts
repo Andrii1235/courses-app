@@ -1,6 +1,11 @@
 import { API_BASE_URL } from "../constants";
 
-import type { ApiResponse, LoginPayload, RegisterPayload } from "./auth.types";
+import type {
+    ApiResponse,
+    LoginPayload,
+    LoginResult,
+    RegisterPayload,
+} from "./auth.types";
 
 const parseError = (
     response: Response,
@@ -18,7 +23,9 @@ const parseError = (
     return fallbackMessage;
 };
 
-export const loginUser = async (payload: LoginPayload): Promise<string> => {
+export const loginUser = async (
+    payload: LoginPayload
+): Promise<LoginResult> => {
     const response = await fetch(`${API_BASE_URL}/login`, {
         method: "POST",
         headers: {
@@ -37,7 +44,10 @@ export const loginUser = async (payload: LoginPayload): Promise<string> => {
         throw new Error("Token was not received.");
     }
 
-    return result.result;
+    return {
+        token: result.result,
+        userName: typeof result.user?.name === "string" ? result.user.name : "",
+    };
 };
 
 export const registerUser = async (payload: RegisterPayload): Promise<void> => {

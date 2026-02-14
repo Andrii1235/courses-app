@@ -19,7 +19,7 @@ import styles from "./App.module.css";
 function App() {
     const navigate = useNavigate();
     const location = useLocation();
-    const { hasToken, login, logout } = useAuthToken();
+    const { hasToken, userName, login, logout } = useAuthToken();
 
     const [courses, setCourses] = useState<Course[]>(() =>
         loadFromStorage(STORAGE_KEYS.COURSES, mockedCoursesList)
@@ -47,7 +47,11 @@ function App() {
 
     return (
         <div className={styles.app}>
-            <Header isAuthorized={hasToken} onLogout={handleLogout} />
+            <Header
+                isAuthorized={hasToken}
+                userName={userName}
+                onLogout={handleLogout}
+            />
             <main className={styles["app__content"]}>
                 <AppRoutes
                     hasToken={hasToken}

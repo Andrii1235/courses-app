@@ -53,11 +53,11 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
         setRequestError("");
 
         try {
-            const token = await loginUser({
+            const { token, userName } = await loginUser({
                 email: values.email.trim(),
                 password: values.password,
             });
-            onLogin(token);
+            onLogin(token, userName);
             navigate("/courses");
         } catch (error) {
             setRequestError(

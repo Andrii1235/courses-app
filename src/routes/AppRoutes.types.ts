@@ -8,5 +8,5 @@ export interface AppRoutesProps {
     authors: Author[];
     setAuthors: Dispatch<SetStateAction<Author[]>>;
     setCourses: Dispatch<SetStateAction<Course[]>>;
-    onLogin: (token: string) => void;
+    onLogin: (token: string, userName: string) => void;
 }
