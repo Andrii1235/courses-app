@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import Header from "./components/Header/Header";
 import AppRoutes from "./routes/AppRoutes";
@@ -18,6 +18,7 @@ import styles from "./App.module.css";
 
 function App() {
     const navigate = useNavigate();
+    const location = useLocation();
     const { hasToken, login, logout } = useAuthToken();
 
     const [courses, setCourses] = useState<Course[]>(() =>
@@ -34,6 +35,10 @@ function App() {
     useEffect(() => {
         saveToStorage(STORAGE_KEYS.AUTHORS, authors);
     }, [authors]);
+
+    useEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }, [location.pathname]);
 
     const handleLogout = () => {
         logout();
