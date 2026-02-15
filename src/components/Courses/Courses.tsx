@@ -11,7 +11,12 @@ import { BUTTON_TEXT } from "../../constants";
 
 import styles from "./Courses.module.css";
 
-const Courses: React.FC<CoursesProps> = ({ courses, authors, onAddCourse }) => {
+const Courses: React.FC<CoursesProps> = ({
+    courses,
+    authors,
+    isAuthorized,
+    onAddCourse,
+}) => {
     const navigate = useNavigate();
     const [searchValue, setSearchValue] = useState("");
     const [appliedQuery, setAppliedQuery] = useState("");
@@ -55,6 +60,7 @@ const Courses: React.FC<CoursesProps> = ({ courses, authors, onAddCourse }) => {
                         key={course.id}
                         course={course}
                         authors={authors}
+                        isAuthorized={isAuthorized}
                         onShowCourse={(courseId) =>
                             navigate(`/courses/${courseId}`)
                         }

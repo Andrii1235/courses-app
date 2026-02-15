@@ -58,5 +58,21 @@
 .course-card__button-wrapper {
     margin-top: 31px;
     display: flex;
-    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.course-card__icon-button {
+    width: 55px;
+    min-width: 0;
+    height: 50px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.course-card__icon {
+    width: 25px;
+    height: 25px;
 }

@@ -27,6 +27,7 @@ const AppRoutes: React.FC<AppRoutesProps> = ({
                     <Courses
                         courses={courses}
                         authors={authors}
+                        isAuthorized={hasToken}
                         onAddCourse={() => navigate("/courses/add")}
                     />
                 }
@@ -50,7 +51,9 @@ const AppRoutes: React.FC<AppRoutesProps> = ({
             <Route
                 path="/courses/:courseId"
                 element={
-                    <CourseInfo courses={courses} authors={authors} />
+                    <ProtectedRoute isAllowed={hasToken}>
+                        <CourseInfo courses={courses} authors={authors} />
+                    </ProtectedRoute>
                 }
             />
             <Route
