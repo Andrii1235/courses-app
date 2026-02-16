@@ -14,7 +14,6 @@ import getCourseDuration from "../../helpers/getCourseDuration";
 import { CreateCourseProps } from "./CreateCourse.types";
 import styles from "./CreateCourse.module.css";
 
-
 const generateId = () => uuidv4();
 
 const CreateCourse: React.FC<CreateCourseProps> = ({
@@ -389,6 +388,15 @@ const CreateCourse: React.FC<CreateCourseProps> = ({
                                         ))
                                     )}
                                 </div>
+                                {availableAuthors.length > 3 ? (
+                                    <p
+                                        className={
+                                            styles["create-course__scroll-hint"]
+                                        }
+                                    >
+                                        Scroll to see more
+                                    </p>
+                                ) : null}
                             </div>
                         </div>
 
@@ -438,6 +446,17 @@ const CreateCourse: React.FC<CreateCourseProps> = ({
                                             />
                                         ))}
                                     </div>
+                                    {courseAuthors.length > 3 ? (
+                                        <p
+                                            className={
+                                                styles[
+                                                    "create-course__scroll-hint"
+                                                ]
+                                            }
+                                        >
+                                            Scroll to see more
+                                        </p>
+                                    ) : null}
                                 </div>
                             )}
                             <span className={styles["create-course__error"]}>
