@@ -1,3 +1,5 @@
+import { Link, useParams } from "react-router-dom";
+
 import formatCreationDate from "../../helpers/formatCreationDate";
 import getCourseDuration from "../../helpers/getCourseDuration";
 import resolveAuthors from "../../helpers/resolveAuthors";
@@ -10,7 +12,29 @@ import { BUTTON_TEXT } from "../../constants";
 
 import styles from "./CourseInfo.module.css";
 
-const CourseInfo: React.FC<CourseInfoProps> = ({ course, authors, onBack }) => {
+const CourseInfo: React.FC<CourseInfoProps> = ({ courses, authors }) => {
+    const { courseId } = useParams<{ courseId: string }>();
+    const course = courses.find((item) => item.id === courseId);
+
+    if (!course) {
+        return (
+            <section
+                className={`${styles["course-info"]} ${styles["courseInfo--page"]}`}
+            >
+                <div className={styles["course-info__empty-state"]}>
+                    <p className={styles["course-info__card-title"]}>
+                        Course not found.
+                    </p>
+                    <div className={styles["course-info__actions"]}>
+                        <Link to="/courses">
+                            <Button buttonText={BUTTON_TEXT.BACK} />
+                        </Link>
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
     const authorsString = resolveAuthors(course, authors).join(", ");
 
     const durationText = getCourseDuration(course.duration);
@@ -76,7 +100,9 @@ const CourseInfo: React.FC<CourseInfoProps> = ({ course, authors, onBack }) => {
             </div>
 
             <div className={styles["course-info__actions"]}>
-                <Button buttonText={BUTTON_TEXT.BACK} onClick={onBack} />
+                <Link to="/courses">
+                    <Button buttonText={BUTTON_TEXT.BACK} />
+                </Link>
             </div>
         </section>
     );

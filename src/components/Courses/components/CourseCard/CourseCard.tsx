@@ -1,4 +1,6 @@
 import Button from "../../../../common/Button/Button";
+import editIcon from "../../../../assets/course_card_buttons/edit_button_icon.svg";
+import trashIcon from "../../../../assets/course_card_buttons/trash_button_icon.svg";
 
 import formatCreationDate from "../../../../helpers/formatCreationDate";
 import getCourseDuration from "../../../../helpers/getCourseDuration";
@@ -10,7 +12,12 @@ import { BUTTON_TEXT } from "../../../../constants";
 
 import styles from "./CourseCard.module.css";
 
-const CourseCard: React.FC<CourseCardProps> = ({ course, authors }) => {
+const CourseCard: React.FC<CourseCardProps> = ({
+    course,
+    authors,
+    isAuthorized,
+    onShowCourse,
+}) => {
     const authorsString = resolveAuthors(course, authors).join(", ");
 
     return (
@@ -55,7 +62,40 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, authors }) => {
                     </div>
 
                     <div className={styles["course-card__button-wrapper"]}>
-                        <Button buttonText={BUTTON_TEXT.SHOW_COURSE} />
+                        <Button
+                            buttonText={BUTTON_TEXT.SHOW_COURSE}
+                            onClick={() => onShowCourse?.(course.id)}
+                        />
+                        {isAuthorized ? (
+                            <>
+                                <Button
+                                    aria-label="Delete course"
+                                    title="Delete course"
+                                    className={
+                                        styles["course-card__icon-button"]
+                                    }
+                                >
+                                    <img
+                                        src={trashIcon}
+                                        alt=""
+                                        className={styles["course-card__icon"]}
+                                    />
+                                </Button>
+                                <Button
+                                    aria-label="Edit course"
+                                    title="Edit course"
+                                    className={
+                                        styles["course-card__icon-button"]
+                                    }
+                                >
+                                    <img
+                                        src={editIcon}
+                                        alt=""
+                                        className={styles["course-card__icon"]}
+                                    />
+                                </Button>
+                            </>
+                        ) : null}
                     </div>
                 </div>
             </div>

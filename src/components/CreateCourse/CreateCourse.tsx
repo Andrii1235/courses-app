@@ -5,7 +5,7 @@ import type { Author, Course } from "../../constants.types";
 
 import Button from "../../common/Button/Button";
 import Input from "../../common/Input/Input";
-import AuthorItem from "../AuthorItem/AuthorItem";
+import AuthorItem from "./components/AuthorItem/AuthorItem";
 
 import { BUTTON_TEXT } from "../../constants";
 import formatDate from "../../helpers/formatDate";
@@ -13,7 +13,6 @@ import getCourseDuration from "../../helpers/getCourseDuration";
 
 import { CreateCourseProps } from "./CreateCourse.types";
 import styles from "./CreateCourse.module.css";
-
 
 const generateId = () => uuidv4();
 
@@ -389,6 +388,15 @@ const CreateCourse: React.FC<CreateCourseProps> = ({
                                         ))
                                     )}
                                 </div>
+                                {availableAuthors.length > 3 ? (
+                                    <p
+                                        className={
+                                            styles["create-course__scroll-hint"]
+                                        }
+                                    >
+                                        Scroll to see more
+                                    </p>
+                                ) : null}
                             </div>
                         </div>
 
@@ -438,6 +446,17 @@ const CreateCourse: React.FC<CreateCourseProps> = ({
                                             />
                                         ))}
                                     </div>
+                                    {courseAuthors.length > 3 ? (
+                                        <p
+                                            className={
+                                                styles[
+                                                    "create-course__scroll-hint"
+                                                ]
+                                            }
+                                        >
+                                            Scroll to see more
+                                        </p>
+                                    ) : null}
                                 </div>
                             )}
                             <span className={styles["create-course__error"]}>

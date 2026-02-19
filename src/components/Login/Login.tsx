@@ -1,13 +1,17 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
 
 import { BUTTON_TEXT } from "../../constants";
+import { loginUser } from "../../services/auth";
+import type { LoginProps } from "./Login.types";
 
 import styles from "./Login.module.css";
 
-const Login: React.FC = () => {
+const Login: React.FC<LoginProps> = ({ onLogin }) => {
+    const navigate = useNavigate();
     const [values, setValues] = useState({
         email: "",
         password: "",
@@ -16,17 +20,22 @@ const Login: React.FC = () => {
         email: "",
         password: "",
     });
+    const [requestError, setRequestError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
 
         setValues((prev) => ({ ...prev, [name]: value }));
+        if (requestError) {
+            setRequestError("");
+        }
         if (errors[name as keyof typeof errors]) {
             setErrors((prev) => ({ ...prev, [name]: "" }));
         }
     };
 
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
         const nextErrors = {
@@ -38,6 +47,26 @@ const Login: React.FC = () => {
 
         if (Object.values(nextErrors).some(Boolean)) {
             return;
+        }
+
+        setIsSubmitting(true);
+        setRequestError("");
+
+        try {
+            const { token, userName } = await loginUser({
+                email: values.email.trim(),
+                password: values.password,
+            });
+            onLogin(token, userName);
+            navigate("/courses");
+        } catch (error) {
+            setRequestError(
+                error instanceof Error
+                    ? error.message
+                    : "Server is unavailable."
+            );
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -93,10 +122,14 @@ const Login: React.FC = () => {
                             type="submit"
                             buttonText={BUTTON_TEXT.LOGIN}
                             className={styles["login__submit"]}
+                            disabled={isSubmitting}
                         />
+                        <span className={styles["login__request-error"]}>
+                            {requestError}
+                        </span>
                         <p className={styles["login__link"]}>
                             If you don't have an account you may{" "}
-                            <a href="/registration">Registration</a>
+                            <Link to="/registration">Registration</Link>
                         </p>
                     </div>
                 </form>

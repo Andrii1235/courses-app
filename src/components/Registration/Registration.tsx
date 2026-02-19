@@ -1,13 +1,16 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
 
 import { BUTTON_TEXT } from "../../constants";
+import { registerUser } from "../../services/auth";
 
 import styles from "./Registration.module.css";
 
 const Registration: React.FC = () => {
+    const navigate = useNavigate();
     const [values, setValues] = useState({
         name: "",
         email: "",
@@ -18,17 +21,22 @@ const Registration: React.FC = () => {
         email: "",
         password: "",
     });
+    const [requestError, setRequestError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
 
         setValues((prev) => ({ ...prev, [name]: value }));
+        if (requestError) {
+            setRequestError("");
+        }
         if (errors[name as keyof typeof errors]) {
             setErrors((prev) => ({ ...prev, [name]: "" }));
         }
     };
 
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
         const nextErrors = {
@@ -41,6 +49,26 @@ const Registration: React.FC = () => {
 
         if (Object.values(nextErrors).some(Boolean)) {
             return;
+        }
+
+        setIsSubmitting(true);
+        setRequestError("");
+
+        try {
+            await registerUser({
+                name: values.name.trim(),
+                email: values.email.trim(),
+                password: values.password,
+            });
+            navigate("/login");
+        } catch (error) {
+            setRequestError(
+                error instanceof Error
+                    ? error.message
+                    : "Server is unavailable."
+            );
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -112,12 +140,18 @@ const Registration: React.FC = () => {
                     <div className={styles["registration__actions"]}>
                         <Button
                             type="submit"
-                            buttonText={BUTTON_TEXT.LOGIN}
+                            buttonText={BUTTON_TEXT.REGISTRATION}
                             className={styles["registration__submit"]}
+                            disabled={isSubmitting}
                         />
+                        <span
+                            className={styles["registration__request-error"]}
+                        >
+                            {requestError}
+                        </span>
                         <p className={styles["registration__link"]}>
                             If you have an account you may{" "}
-                            <a href="/login">Login</a>
+                            <Link to="/login">Login</Link>
                         </p>
                     </div>
                 </form>
