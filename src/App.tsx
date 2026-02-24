@@ -6,11 +6,7 @@ import AppRoutes from "./routes/AppRoutes";
 
 import type { Author, Course } from "./constants.types";
 
-import {
-    mockedAuthorsList,
-    mockedCoursesList,
-    STORAGE_KEYS,
-} from "./constants";
+import { STORAGE_KEYS } from "./constants";
 import { loadFromStorage, saveToStorage } from "./helpers/storage";
 import useAuthToken from "./hooks/useAuthToken";
 
@@ -22,10 +18,10 @@ function App() {
     const { hasToken, userName, login, logout } = useAuthToken();
 
     const [courses, setCourses] = useState<Course[]>(() =>
-        loadFromStorage(STORAGE_KEYS.COURSES, mockedCoursesList)
+        loadFromStorage<Course[]>(STORAGE_KEYS.COURSES, [])
     );
     const [authors, setAuthors] = useState<Author[]>(() =>
-        loadFromStorage(STORAGE_KEYS.AUTHORS, mockedAuthorsList)
+        loadFromStorage<Author[]>(STORAGE_KEYS.AUTHORS, [])
     );
 
     useEffect(() => {
