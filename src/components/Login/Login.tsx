@@ -5,7 +5,7 @@ import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
 
 import { BUTTON_TEXT } from "../../constants";
-import { loginUser } from "../../services/auth";
+import { loginUser } from "../../services/auth/auth.service";
 import type { LoginProps } from "./Login.types";
 
 import styles from "./Login.module.css";

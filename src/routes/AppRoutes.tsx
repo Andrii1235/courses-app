@@ -25,9 +25,9 @@ const AppRoutes: React.FC<AppRoutesProps> = ({
                 path="/courses"
                 element={
                     <Courses
-                        courses={courses}
-                        authors={authors}
                         isAuthorized={hasToken}
+                        setCourses={setCourses}
+                        setAuthors={setAuthors}
                         onAddCourse={() => navigate("/courses/add")}
                     />
                 }

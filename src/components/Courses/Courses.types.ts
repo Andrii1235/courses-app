@@ -1,8 +1,9 @@
+import type { Dispatch, SetStateAction } from "react";
 import { Author, Course } from "../../constants.types";
 
 export interface CoursesProps {
-    courses: Course[];
-    authors: Author[];
     isAuthorized: boolean;
+    setCourses: Dispatch<SetStateAction<Course[]>>;
+    setAuthors: Dispatch<SetStateAction<Author[]>>;
     onAddCourse?: () => void;
 }
