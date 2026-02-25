@@ -5,4 +5,5 @@ export interface CourseCardProps {
     authors: Author[];
     isAuthorized: boolean;
     onShowCourse?: (courseId: string) => void;
+    onDeleteCourse?: (courseId: string) => void;
 }

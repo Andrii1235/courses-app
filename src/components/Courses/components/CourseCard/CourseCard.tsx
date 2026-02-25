@@ -17,6 +17,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
     authors,
     isAuthorized,
     onShowCourse,
+    onDeleteCourse,
 }) => {
     const authorsString = resolveAuthors(course, authors).join(", ");
 
@@ -74,6 +75,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
                                     className={
                                         styles["course-card__icon-button"]
                                     }
+                                    onClick={() => onDeleteCourse?.(course.id)}
                                 >
                                     <img
                                         src={trashIcon}

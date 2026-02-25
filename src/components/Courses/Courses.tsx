@@ -16,7 +16,10 @@ import {
 } from "../../services/content/content.service";
 import { setAuthors as setAuthorsAction } from "../../store/authors/authorsSlice";
 import { getAuthors } from "../../store/authors/authors.selectors";
-import { setCourses as setCoursesAction } from "../../store/courses/coursesSlice";
+import {
+    removeCourse as removeCourseAction,
+    setCourses as setCoursesAction,
+} from "../../store/courses/coursesSlice";
 import { getCourses } from "../../store/courses/courses.selectors";
 
 import styles from "./Courses.module.css";
@@ -66,6 +69,11 @@ const Courses: React.FC<CoursesProps> = ({
         }
     };
 
+    const handleDeleteCourse = (courseId: string) => {
+        dispatch(removeCourseAction(courseId));
+        setCourses((prev) => prev.filter((course) => course.id !== courseId));
+    };
+
     const filteredCourses = courses.filter((course) => {
         const query = appliedQuery.trim().toLowerCase();
         if (!query) return true;
@@ -81,12 +89,10 @@ const Courses: React.FC<CoursesProps> = ({
                     onChange={handleSearchChange}
                     onSearch={handleSearch}
                 />
-                {isAuthorized ? (
-                    <Button
-                        buttonText={BUTTON_TEXT.ADD_NEW_COURSE}
-                        onClick={onAddCourse}
-                    />
-                ) : null}
+                <Button
+                    buttonText={BUTTON_TEXT.ADD_NEW_COURSE}
+                    onClick={onAddCourse}
+                />
             </div>
 
             <div className={styles["courses__list"]}>
@@ -99,6 +105,7 @@ const Courses: React.FC<CoursesProps> = ({
                         onShowCourse={(courseId) =>
                             navigate(`/courses/${courseId}`)
                         }
+                        onDeleteCourse={handleDeleteCourse}
                     />
                 ))}
             </div>
