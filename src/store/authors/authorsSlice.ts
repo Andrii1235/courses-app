@@ -1,17 +1,12 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import { STORAGE_KEYS } from "../../constants";
 import type { Author } from "../../constants.types";
-import { loadFromStorage } from "../../helpers/storage";
 
-const initialState: Author[] = loadFromStorage<Author[]>(
-    STORAGE_KEYS.AUTHORS,
-    []
-);
+const authorsInitialState: Author[] = [];
 
 const authorsSlice = createSlice({
     name: "authors",
-    initialState,
+    initialState: authorsInitialState,
     reducers: {
         setAuthors: (_state, action: PayloadAction<Author[]>) => action.payload,
         addAuthor: (state, action: PayloadAction<Author>) => {

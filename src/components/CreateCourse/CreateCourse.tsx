@@ -1,5 +1,4 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { useDispatch } from "react-redux";
 import { v4 as uuidv4 } from "uuid";
 
 import type { Author, Course } from "../../constants.types";
@@ -11,9 +10,6 @@ import AuthorItem from "./components/AuthorItem/AuthorItem";
 import { BUTTON_TEXT } from "../../constants";
 import formatDate from "../../helpers/formatDate";
 import getCourseDuration from "../../helpers/getCourseDuration";
-import type { AppDispatch } from "../../store";
-import { addAuthor as addAuthorAction } from "../../store/authors/authorsSlice";
-import { addCourse as addCourseAction } from "../../store/courses/coursesSlice";
 
 import { CreateCourseProps } from "./CreateCourse.types";
 import styles from "./CreateCourse.module.css";
@@ -26,7 +22,6 @@ const CreateCourse: React.FC<CreateCourseProps> = ({
     onCreateCourse,
     onCancel,
 }) => {
-    const dispatch = useDispatch<AppDispatch>();
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [duration, setDuration] = useState("");
@@ -64,7 +59,6 @@ const CreateCourse: React.FC<CreateCourseProps> = ({
             name: authorName.trim(),
         };
 
-        dispatch(addAuthorAction(newAuthor));
         setAuthors((prev) => [...prev, newAuthor]);
         setAuthorName("");
         setErrors((prev) => ({ ...prev, authorName: "" }));
@@ -123,7 +117,6 @@ const CreateCourse: React.FC<CreateCourseProps> = ({
             authors: selectedAuthorIds,
         };
 
-        dispatch(addCourseAction(newCourse));
         onCreateCourse(newCourse);
         setTitle("");
         setDescription("");

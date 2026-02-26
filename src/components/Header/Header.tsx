@@ -7,7 +7,7 @@ import Button from "../../common/Button/Button";
 
 import { BUTTON_TEXT, STORAGE_KEYS } from "../../constants";
 import type { AppDispatch } from "../../store";
-import { clearUserAuth } from "../../store/user/userSlice";
+import { removeUser } from "../../store/user/userSlice";
 import { getIsAuth, getUserName } from "../../store/user/user.selectors";
 
 import styles from "./Header.module.css";
@@ -24,7 +24,7 @@ const Header: React.FC = () => {
     const shouldShowLoginButton = !isAuthorized && !isAuthPage;
 
     const handleLogout = () => {
-        dispatch(clearUserAuth());
+        dispatch(removeUser());
         localStorage.removeItem(STORAGE_KEYS.TOKEN);
         localStorage.removeItem(STORAGE_KEYS.USER_NAME);
         navigate("/login");

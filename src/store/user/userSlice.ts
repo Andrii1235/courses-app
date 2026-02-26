@@ -30,7 +30,7 @@ const userSlice = createSlice({
             state.name = action.payload.name;
             state.email = action.payload.email;
         },
-        clearUserAuth: (state) => {
+        removeUser: (state) => {
             state.isAuth = false;
             state.token = "";
             state.name = "";
@@ -39,5 +39,5 @@ const userSlice = createSlice({
     },
 });
 
-export const { setUserAuth, clearUserAuth } = userSlice.actions;
+export const { setUserAuth, removeUser } = userSlice.actions;
 export default userSlice.reducer;
