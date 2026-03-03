@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../constants";
+import { API_BASE_URL } from "../../constants";
 
 import type {
     ApiResponse,
@@ -47,6 +47,8 @@ export const loginUser = async (
     return {
         token: result.result,
         userName: typeof result.user?.name === "string" ? result.user.name : "",
+        userEmail:
+            typeof result.user?.email === "string" ? result.user.email : "",
     };
 };
 

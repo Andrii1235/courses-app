@@ -1,66 +1,65 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useLocation } from "react-router-dom";
 
 import Header from "./components/Header/Header";
 import AppRoutes from "./routes/AppRoutes";
 
-import type { Author, Course } from "./constants.types";
-
-import {
-    mockedAuthorsList,
-    mockedCoursesList,
-    STORAGE_KEYS,
-} from "./constants";
-import { loadFromStorage, saveToStorage } from "./helpers/storage";
-import useAuthToken from "./hooks/useAuthToken";
+import { STORAGE_KEYS } from "./constants";
+import { fetchAuthors, fetchCourses } from "./services/content/content.service";
+import type { AppDispatch } from "./store";
+import { setAuthors as setAuthorsAction } from "./store/authors/authorsSlice";
+import { setCourses as setCoursesAction } from "./store/courses/coursesSlice";
+import { getIsAuth } from "./store/user/user.selectors";
 
 import styles from "./App.module.css";
 
 function App() {
-    const navigate = useNavigate();
+    const dispatch = useDispatch<AppDispatch>();
     const location = useLocation();
-    const { hasToken, userName, login, logout } = useAuthToken();
-
-    const [courses, setCourses] = useState<Course[]>(() =>
-        loadFromStorage(STORAGE_KEYS.COURSES, mockedCoursesList)
-    );
-    const [authors, setAuthors] = useState<Author[]>(() =>
-        loadFromStorage(STORAGE_KEYS.AUTHORS, mockedAuthorsList)
-    );
-
-    useEffect(() => {
-        saveToStorage(STORAGE_KEYS.COURSES, courses);
-    }, [courses]);
-
-    useEffect(() => {
-        saveToStorage(STORAGE_KEYS.AUTHORS, authors);
-    }, [authors]);
+    const hasToken = useSelector(getIsAuth);
+    const [hasLoadedContent, setHasLoadedContent] = useState(false);
 
     useEffect(() => {
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }, [location.pathname]);
 
-    const handleLogout = () => {
-        logout();
-        navigate("/login");
+    useEffect(() => {
+        const loadContent = async () => {
+            try {
+                const [coursesResponse, authorsResponse] = await Promise.all([
+                    fetchCourses(),
+                    fetchAuthors(),
+                ]);
+
+                dispatch(setCoursesAction(coursesResponse));
+                dispatch(setAuthorsAction(authorsResponse));
+            } catch (error) {
+                console.error(error);
+            } finally {
+                setHasLoadedContent(true);
+            }
+        };
+
+        if (!hasLoadedContent) {
+            loadContent();
+        }
+    }, [dispatch, hasLoadedContent]);
+
+    const handleLogin = (token: string, userName: string) => {
+        const normalizedToken = token.startsWith("Bearer ")
+            ? token
+            : `Bearer ${token}`;
+
+        localStorage.setItem(STORAGE_KEYS.TOKEN, normalizedToken);
+        localStorage.setItem(STORAGE_KEYS.USER_NAME, userName.trim());
     };
 
     return (
         <div className={styles.app}>
-            <Header
-                isAuthorized={hasToken}
-                userName={userName}
-                onLogout={handleLogout}
-            />
+            <Header />
             <main className={styles["app__content"]}>
-                <AppRoutes
-                    hasToken={hasToken}
-                    courses={courses}
-                    authors={authors}
-                    setAuthors={setAuthors}
-                    setCourses={setCourses}
-                    onLogin={login}
-                />
+                <AppRoutes hasToken={hasToken} onLogin={handleLogin} />
             </main>
         </div>
     );

@@ -5,7 +5,7 @@ import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
 
 import { BUTTON_TEXT } from "../../constants";
-import { registerUser } from "../../services/auth";
+import { registerUser } from "../../services/auth/auth.service";
 
 import styles from "./Registration.module.css";
 

@@ -1,25 +1,34 @@
 import React from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import Logo from "./components/Logo/Logo";
 import Button from "../../common/Button/Button";
-import type { HeaderProps } from "./Header.types";
 
-import { BUTTON_TEXT } from "../../constants";
+import { BUTTON_TEXT, STORAGE_KEYS } from "../../constants";
+import type { AppDispatch } from "../../store";
+import { removeUser } from "../../store/user/userSlice";
+import { getIsAuth, getUserName } from "../../store/user/user.selectors";
 
 import styles from "./Header.module.css";
 
-const Header: React.FC<HeaderProps> = ({
-    isAuthorized,
-    userName,
-    onLogout,
-}) => {
+const Header: React.FC = () => {
+    const dispatch = useDispatch<AppDispatch>();
+    const isAuthorized = useSelector(getIsAuth);
+    const userName = useSelector(getUserName);
     const location = useLocation();
     const navigate = useNavigate();
     const isAuthPage =
         location.pathname === "/login" || location.pathname === "/registration";
     const shouldShowUserControls = isAuthorized && !isAuthPage;
     const shouldShowLoginButton = !isAuthorized && !isAuthPage;
+
+    const handleLogout = () => {
+        dispatch(removeUser());
+        localStorage.removeItem(STORAGE_KEYS.TOKEN);
+        localStorage.removeItem(STORAGE_KEYS.USER_NAME);
+        navigate("/login");
+    };
 
     return (
         <header className={styles.header}>
@@ -32,7 +41,7 @@ const Header: React.FC<HeaderProps> = ({
                         </span>
                         <Button
                             buttonText={BUTTON_TEXT.LOGOUT}
-                            onClick={onLogout}
+                            onClick={handleLogout}
                         />
                     </div>
                 ) : null}

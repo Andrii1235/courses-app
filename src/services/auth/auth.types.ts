@@ -22,4 +22,5 @@ export interface RegisterPayload {
 export interface LoginResult {
     token: string;
     userName: string;
+    userEmail: string;
 }

@@ -1,16 +1,20 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 
 import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
 
 import { BUTTON_TEXT } from "../../constants";
-import { loginUser } from "../../services/auth";
+import { loginUser } from "../../services/auth/auth.service";
+import type { AppDispatch } from "../../store";
+import { setUserAuth } from "../../store/user/userSlice";
 import type { LoginProps } from "./Login.types";
 
 import styles from "./Login.module.css";
 
 const Login: React.FC<LoginProps> = ({ onLogin }) => {
+    const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
     const [values, setValues] = useState({
         email: "",
@@ -53,10 +57,17 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
         setRequestError("");
 
         try {
-            const { token, userName } = await loginUser({
+            const { token, userName, userEmail } = await loginUser({
                 email: values.email.trim(),
                 password: values.password,
             });
+            dispatch(
+                setUserAuth({
+                    token,
+                    name: userName,
+                    email: userEmail,
+                })
+            );
             onLogin(token, userName);
             navigate("/courses");
         } catch (error) {
