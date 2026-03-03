@@ -1,0 +1,31 @@
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+
+import type { Course } from "../../constants.types";
+
+const coursesInitialState: Course[] = [];
+
+const coursesSlice = createSlice({
+    name: "courses",
+    initialState: coursesInitialState,
+    reducers: {
+        setCourses: (_state, action: PayloadAction<Course[]>) => action.payload,
+        addCourse: (state, action: PayloadAction<Course>) => {
+            state.push(action.payload);
+        },
+        updateCourse: (state, action: PayloadAction<Course>) => {
+            const courseIndex = state.findIndex(
+                (course) => course.id === action.payload.id
+            );
+
+            if (courseIndex !== -1) {
+                state[courseIndex] = action.payload;
+            }
+        },
+        removeCourse: (state, action: PayloadAction<string>) =>
+            state.filter((course) => course.id !== action.payload),
+    },
+});
+
+export const { setCourses, addCourse, updateCourse, removeCourse } =
+    coursesSlice.actions;
+export default coursesSlice.reducer;
