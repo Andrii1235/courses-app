@@ -2,7 +2,7 @@ import type { Dispatch, SetStateAction } from "react";
 
 import type { Author, Course } from "../../constants.types";
 
-export interface CreateCourseProps {
+export interface CourseFormProps {
     authors: Author[];
     setAuthors: Dispatch<SetStateAction<Author[]>>;
     onCreateCourse: (course: Course) => void;

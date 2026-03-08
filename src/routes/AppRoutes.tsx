@@ -2,10 +2,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 
 import CourseInfo from "../components/CourseInfo/CourseInfo";
+import CourseForm from "../components/CourseForm/CourseForm";
 import Courses from "../components/Courses/Courses";
-import CreateCourse from "../components/CreateCourse/CreateCourse";
 import Login from "../components/Login/Login";
-import ProtectedRoute from "../components/ProtectedRoute/ProtectedRoute";
+import PrivateRoute from "../components/PrivateRoute/PrivateRoute";
 import Registration from "../components/Registration/Registration";
 import type { AppDispatch } from "../store";
 import { getAuthors } from "../store/authors/authors.selectors";
@@ -35,8 +35,8 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
             <Route
                 path="/courses/add"
                 element={
-                    <ProtectedRoute isAllowed={hasToken}>
-                        <CreateCourse
+                    <PrivateRoute isAllowed={hasToken}>
+                        <CourseForm
                             authors={authors}
                             setAuthors={(nextAuthors) => {
                                 const resolvedAuthors =
@@ -51,15 +51,15 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
                             }}
                             onCancel={() => navigate("/courses")}
                         />
-                    </ProtectedRoute>
+                    </PrivateRoute>
                 }
             />
             <Route
                 path="/courses/:courseId"
                 element={
-                    <ProtectedRoute isAllowed={hasToken}>
+                    <PrivateRoute isAllowed={hasToken}>
                         <CourseInfo courses={courses} authors={authors} />
-                    </ProtectedRoute>
+                    </PrivateRoute>
                 }
             />
             <Route

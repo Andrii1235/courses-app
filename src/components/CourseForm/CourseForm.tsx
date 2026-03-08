@@ -11,12 +11,12 @@ import { BUTTON_TEXT } from "../../constants";
 import formatDate from "../../helpers/formatDate";
 import getCourseDuration from "../../helpers/getCourseDuration";
 
-import { CreateCourseProps } from "./CreateCourse.types";
-import styles from "./CreateCourse.module.css";
+import { CourseFormProps } from "./CourseForm.types";
+import styles from "./CourseForm.module.css";
 
 const generateId = () => uuidv4();
 
-const CreateCourse: React.FC<CreateCourseProps> = ({
+const CourseForm: React.FC<CourseFormProps> = ({
     authors,
     setAuthors,
     onCreateCourse,
@@ -482,4 +482,4 @@ const CreateCourse: React.FC<CreateCourseProps> = ({
     );
 };
 
-export default CreateCourse;
+export default CourseForm;

@@ -1,8 +1,8 @@
 import { Navigate } from "react-router-dom";
 
-import type { ProtectedRouteProps } from "./ProtectedRoute.types";
+import type { PrivateRouteProps } from "./PrivateRoute.types";
 
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
+const PrivateRoute: React.FC<PrivateRouteProps> = ({
     isAllowed,
     redirectPath = "/login",
     children,
@@ -14,4 +14,4 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     return <>{children}</>;
 };
 
-export default ProtectedRoute;
+export default PrivateRoute;
