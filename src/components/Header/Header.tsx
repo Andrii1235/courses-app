@@ -7,6 +7,7 @@ import Button from "../../common/Button/Button";
 
 import { BUTTON_TEXT, STORAGE_KEYS } from "../../constants";
 import type { AppDispatch } from "../../store";
+import { logoutUserThunk } from "../../store/user/thunk";
 import { removeUser } from "../../store/user/userSlice";
 import { getIsAuth, getUserName } from "../../store/user/user.selectors";
 
@@ -23,11 +24,17 @@ const Header: React.FC = () => {
     const shouldShowUserControls = isAuthorized && !isAuthPage;
     const shouldShowLoginButton = !isAuthorized && !isAuthPage;
 
-    const handleLogout = () => {
-        dispatch(removeUser());
-        localStorage.removeItem(STORAGE_KEYS.TOKEN);
-        localStorage.removeItem(STORAGE_KEYS.USER_NAME);
-        navigate("/login");
+    const handleLogout = async () => {
+        try {
+            await dispatch(logoutUserThunk()).unwrap();
+        } catch (error) {
+            console.error(error);
+        } finally {
+            dispatch(removeUser());
+            localStorage.removeItem(STORAGE_KEYS.TOKEN);
+            localStorage.removeItem(STORAGE_KEYS.USER_NAME);
+            navigate("/login");
+        }
     };
 
     return (

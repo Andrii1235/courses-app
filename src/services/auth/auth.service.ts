@@ -100,3 +100,16 @@ export const getCurrentUser = async (
         role: typeof result.result.role === "string" ? result.result.role : "",
     };
 };
+
+export const logoutUser = async (token: string): Promise<void> => {
+    const response = await fetch(`${API_BASE_URL}/logout`, {
+        method: "DELETE",
+        headers: {
+            Authorization: token,
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error("Logout failed.");
+    }
+};
