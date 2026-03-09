@@ -29,11 +29,15 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
             <Route
                 path="/courses"
                 element={
-                    <Courses
-                        isAuthorized={hasToken}
-                        canManageCourses={isAdmin}
-                        onAddCourse={() => navigate("/courses/add")}
-                    />
+                    hasToken ? (
+                        <Courses
+                            isAuthorized={hasToken}
+                            canManageCourses={isAdmin}
+                            onAddCourse={() => navigate("/courses/add")}
+                        />
+                    ) : (
+                        <Navigate to="/login" replace />
+                    )
                 }
             />
             <Route

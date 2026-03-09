@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import CourseCard from "./components/CourseCard/CourseCard";
+import EmptyCourseList from "./components/EmptyCourseList/EmptyCourseList";
 import SearchBar from "./components/SearchBar/SearchBar";
 import Button from "../../common/Button/Button";
 
@@ -59,7 +60,7 @@ const Courses: React.FC<CoursesProps> = ({
                     onChange={handleSearchChange}
                     onSearch={handleSearch}
                 />
-                {canManageCourses ? (
+                {canManageCourses && filteredCourses.length > 0 ? (
                     <Button
                         buttonText={BUTTON_TEXT.ADD_NEW_COURSE}
                         onClick={onAddCourse}
@@ -68,18 +69,25 @@ const Courses: React.FC<CoursesProps> = ({
             </div>
 
             <div className={styles["courses__list"]}>
-                {filteredCourses.map((course) => (
-                    <CourseCard
-                        key={course.id}
-                        course={course}
-                        authors={authors}
-                        isAuthorized={isAuthorized}
-                        onShowCourse={(courseId) =>
-                            navigate(`/courses/${courseId}`)
-                        }
-                        onDeleteCourse={handleDeleteCourse}
+                {filteredCourses.length > 0 ? (
+                    filteredCourses.map((course) => (
+                        <CourseCard
+                            key={course.id}
+                            course={course}
+                            authors={authors}
+                            isAuthorized={isAuthorized}
+                            onShowCourse={(courseId) =>
+                                navigate(`/courses/${courseId}`)
+                            }
+                            onDeleteCourse={handleDeleteCourse}
+                        />
+                    ))
+                ) : (
+                    <EmptyCourseList
+                        canManageCourses={canManageCourses}
+                        onAddCourse={onAddCourse}
                     />
-                ))}
+                )}
             </div>
         </section>
     );
