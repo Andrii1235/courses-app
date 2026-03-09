@@ -11,6 +11,7 @@ const initialState: UserState = {
     name: storedName,
     email: "",
     token: storedToken,
+    role: "",
 };
 
 const userSlice = createSlice({
@@ -23,18 +24,21 @@ const userSlice = createSlice({
                 token: string;
                 name: string;
                 email: string;
+                role?: string;
             }>
         ) => {
             state.isAuth = true;
             state.token = action.payload.token;
             state.name = action.payload.name;
             state.email = action.payload.email;
+            state.role = action.payload.role ?? "";
         },
         removeUser: (state) => {
             state.isAuth = false;
             state.token = "";
             state.name = "";
             state.email = "";
+            state.role = "";
         },
     },
 });
