@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 import type { Author } from "../../constants.types";
+import { getAuthorsThunk } from "./thunk";
 
 const authorsInitialState: Author[] = [];
 
@@ -14,6 +15,11 @@ const authorsSlice = createSlice({
         },
         removeAuthor: (state, action: PayloadAction<string>) =>
             state.filter((author) => author.id !== action.payload),
+    },
+    extraReducers: (builder) => {
+        builder.addCase(getAuthorsThunk.fulfilled, (_state, action) => {
+            return action.payload;
+        });
     },
 });
 

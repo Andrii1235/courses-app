@@ -6,10 +6,9 @@ import Header from "./components/Header/Header";
 import AppRoutes from "./routes/AppRoutes";
 
 import { STORAGE_KEYS } from "./constants";
-import { fetchAuthors, fetchCourses } from "./services/content/content.service";
 import type { AppDispatch } from "./store";
-import { setAuthors as setAuthorsAction } from "./store/authors/authorsSlice";
-import { setCourses as setCoursesAction } from "./store/courses/coursesSlice";
+import { getAuthorsThunk } from "./store/authors/thunk";
+import { getCoursesThunk } from "./store/courses/thunk";
 import { getIsAuth } from "./store/user/user.selectors";
 
 import styles from "./App.module.css";
@@ -27,13 +26,10 @@ function App() {
     useEffect(() => {
         const loadContent = async () => {
             try {
-                const [coursesResponse, authorsResponse] = await Promise.all([
-                    fetchCourses(),
-                    fetchAuthors(),
+                await Promise.all([
+                    dispatch(getCoursesThunk()).unwrap(),
+                    dispatch(getAuthorsThunk()).unwrap(),
                 ]);
-
-                dispatch(setCoursesAction(coursesResponse));
-                dispatch(setAuthorsAction(authorsResponse));
             } catch (error) {
                 console.error(error);
             } finally {

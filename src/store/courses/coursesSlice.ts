@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 import type { Course } from "../../constants.types";
+import { getCoursesThunk } from "./thunk";
 
 const coursesInitialState: Course[] = [];
 
@@ -8,7 +9,6 @@ const coursesSlice = createSlice({
     name: "courses",
     initialState: coursesInitialState,
     reducers: {
-        setCourses: (_state, action: PayloadAction<Course[]>) => action.payload,
         addCourse: (state, action: PayloadAction<Course>) => {
             state.push(action.payload);
         },
@@ -24,8 +24,12 @@ const coursesSlice = createSlice({
         removeCourse: (state, action: PayloadAction<string>) =>
             state.filter((course) => course.id !== action.payload),
     },
+    extraReducers: (builder) => {
+        builder.addCase(getCoursesThunk.fulfilled, (_state, action) => {
+            return action.payload;
+        });
+    },
 });
 
-export const { setCourses, addCourse, updateCourse, removeCourse } =
-    coursesSlice.actions;
+export const { addCourse, updateCourse, removeCourse } = coursesSlice.actions;
 export default coursesSlice.reducer;
