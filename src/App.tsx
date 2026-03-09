@@ -9,7 +9,8 @@ import { STORAGE_KEYS } from "./constants";
 import type { AppDispatch } from "./store";
 import { getAuthorsThunk } from "./store/authors/thunk";
 import { getCoursesThunk } from "./store/courses/thunk";
-import { getIsAuth } from "./store/user/user.selectors";
+import { getIsAuth, getIsUserLoaded } from "./store/user/user.selectors";
+import { getCurrentUserThunk } from "./store/user/thunk";
 
 import styles from "./App.module.css";
 
@@ -17,6 +18,7 @@ function App() {
     const dispatch = useDispatch<AppDispatch>();
     const location = useLocation();
     const hasToken = useSelector(getIsAuth);
+    const isUserLoaded = useSelector(getIsUserLoaded);
     const [hasLoadedContent, setHasLoadedContent] = useState(false);
 
     useEffect(() => {
@@ -42,12 +44,15 @@ function App() {
         }
     }, [dispatch, hasLoadedContent]);
 
-    const handleLogin = (token: string, userName: string) => {
-        const normalizedToken = token.startsWith("Bearer ")
-            ? token
-            : `Bearer ${token}`;
+    useEffect(() => {
+        if (!hasToken) {
+            return;
+        }
+        dispatch(getCurrentUserThunk());
+    }, [dispatch, hasToken]);
 
-        localStorage.setItem(STORAGE_KEYS.TOKEN, normalizedToken);
+    const handleLogin = (token: string, userName: string) => {
+        localStorage.setItem(STORAGE_KEYS.TOKEN, token);
         localStorage.setItem(STORAGE_KEYS.USER_NAME, userName.trim());
     };
 
@@ -55,7 +60,9 @@ function App() {
         <div className={styles.app}>
             <Header />
             <main className={styles["app__content"]}>
-                <AppRoutes hasToken={hasToken} onLogin={handleLogin} />
+                {hasToken && !isUserLoaded ? null : (
+                    <AppRoutes hasToken={hasToken} onLogin={handleLogin} />
+                )}
             </main>
         </div>
     );

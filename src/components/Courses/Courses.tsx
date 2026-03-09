@@ -16,7 +16,11 @@ import { getCourses } from "../../store/courses/courses.selectors";
 
 import styles from "./Courses.module.css";
 
-const Courses: React.FC<CoursesProps> = ({ isAuthorized, onAddCourse }) => {
+const Courses: React.FC<CoursesProps> = ({
+    isAuthorized,
+    canManageCourses,
+    onAddCourse,
+}) => {
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
     const courses = useSelector(getCourses);
@@ -55,10 +59,12 @@ const Courses: React.FC<CoursesProps> = ({ isAuthorized, onAddCourse }) => {
                     onChange={handleSearchChange}
                     onSearch={handleSearch}
                 />
-                <Button
-                    buttonText={BUTTON_TEXT.ADD_NEW_COURSE}
-                    onClick={onAddCourse}
-                />
+                {canManageCourses ? (
+                    <Button
+                        buttonText={BUTTON_TEXT.ADD_NEW_COURSE}
+                        onClick={onAddCourse}
+                    />
+                ) : null}
             </div>
 
             <div className={styles["courses__list"]}>

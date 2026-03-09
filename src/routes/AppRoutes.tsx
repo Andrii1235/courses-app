@@ -12,6 +12,7 @@ import { getAuthors } from "../store/authors/authors.selectors";
 import { setAuthors as setAuthorsAction } from "../store/authors/authorsSlice";
 import { getCourses } from "../store/courses/courses.selectors";
 import { addCourse as addCourseAction } from "../store/courses/coursesSlice";
+import { getUserRole } from "../store/user/user.selectors";
 
 import type { AppRoutesProps } from "./AppRoutes.types";
 
@@ -20,6 +21,8 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
     const navigate = useNavigate();
     const courses = useSelector(getCourses);
     const authors = useSelector(getAuthors);
+    const userRole = useSelector(getUserRole);
+    const isAdmin = userRole.toUpperCase() === "ADMIN";
 
     return (
         <Routes>
@@ -28,6 +31,7 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
                 element={
                     <Courses
                         isAuthorized={hasToken}
+                        canManageCourses={isAdmin}
                         onAddCourse={() => navigate("/courses/add")}
                     />
                 }
@@ -35,7 +39,10 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
             <Route
                 path="/courses/add"
                 element={
-                    <PrivateRoute isAllowed={hasToken}>
+                    <PrivateRoute
+                        isAllowed={hasToken && isAdmin}
+                        redirectPath="/courses"
+                    >
                         <CourseForm
                             authors={authors}
                             setAuthors={(nextAuthors) => {
