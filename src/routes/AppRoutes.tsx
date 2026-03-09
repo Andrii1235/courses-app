@@ -39,10 +39,7 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
             <Route
                 path="/courses/add"
                 element={
-                    <PrivateRoute
-                        isAllowed={hasToken && isAdmin}
-                        redirectPath="/courses"
-                    >
+                    <PrivateRoute redirectPath="/courses">
                         <CourseForm
                             authors={authors}
                             setAuthors={(nextAuthors) => {
@@ -64,9 +61,11 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
             <Route
                 path="/courses/:courseId"
                 element={
-                    <PrivateRoute isAllowed={hasToken}>
+                    hasToken ? (
                         <CourseInfo courses={courses} authors={authors} />
-                    </PrivateRoute>
+                    ) : (
+                        <Navigate to="/login" replace />
+                    )
                 }
             />
             <Route
