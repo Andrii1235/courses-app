@@ -10,6 +10,7 @@ import type { AppDispatch } from "./store";
 import { getAuthorsThunk } from "./store/authors/thunk";
 import { getCoursesThunk } from "./store/courses/thunk";
 import { getIsAuth, getIsUserLoaded } from "./store/user/user.selectors";
+import { removeUser } from "./store/user/userSlice";
 import { getCurrentUserThunk } from "./store/user/thunk";
 
 import styles from "./App.module.css";
@@ -48,7 +49,13 @@ function App() {
         if (!hasToken) {
             return;
         }
-        dispatch(getCurrentUserThunk());
+        dispatch(getCurrentUserThunk())
+            .unwrap()
+            .catch(() => {
+                dispatch(removeUser());
+                localStorage.removeItem(STORAGE_KEYS.TOKEN);
+                localStorage.removeItem(STORAGE_KEYS.USER_NAME);
+            });
     }, [dispatch, hasToken]);
 
     const handleLogin = (token: string, userName: string) => {
@@ -60,7 +67,7 @@ function App() {
         <div className={styles.app}>
             <Header />
             <main className={styles["app__content"]}>
-                {hasToken && !isUserLoaded ? null : (
+                {!hasLoadedContent || (hasToken && !isUserLoaded) ? null : (
                     <AppRoutes hasToken={hasToken} onLogin={handleLogin} />
                 )}
             </main>
