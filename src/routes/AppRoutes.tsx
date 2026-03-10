@@ -1,4 +1,4 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 
 import CourseInfo from "../components/CourseInfo/CourseInfo";
@@ -7,17 +7,13 @@ import Courses from "../components/Courses/Courses";
 import Login from "../components/Login/Login";
 import PrivateRoute from "../components/PrivateRoute/PrivateRoute";
 import Registration from "../components/Registration/Registration";
-import type { AppDispatch } from "../store";
 import { getAuthors } from "../store/authors/authors.selectors";
-import { setAuthors as setAuthorsAction } from "../store/authors/authorsSlice";
 import { getCourses } from "../store/courses/courses.selectors";
-import { addCourse as addCourseAction } from "../store/courses/coursesSlice";
 import { getUserRole } from "../store/user/user.selectors";
 
 import type { AppRoutesProps } from "./AppRoutes.types";
 
 const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
-    const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
     const courses = useSelector(getCourses);
     const authors = useSelector(getAuthors);
@@ -45,17 +41,6 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
                     <PrivateRoute redirectPath="/courses">
                         <CourseForm
                             authors={authors}
-                            setAuthors={(nextAuthors) => {
-                                const resolvedAuthors =
-                                    typeof nextAuthors === "function"
-                                        ? nextAuthors(authors)
-                                        : nextAuthors;
-                                dispatch(setAuthorsAction(resolvedAuthors));
-                            }}
-                            onCreateCourse={(course) => {
-                                dispatch(addCourseAction(course));
-                                navigate("/courses");
-                            }}
                             onCancel={() => navigate("/courses")}
                         />
                     </PrivateRoute>
@@ -77,17 +62,6 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
                     <PrivateRoute redirectPath="/courses">
                         <CourseForm
                             authors={authors}
-                            setAuthors={(nextAuthors) => {
-                                const resolvedAuthors =
-                                    typeof nextAuthors === "function"
-                                        ? nextAuthors(authors)
-                                        : nextAuthors;
-                                dispatch(setAuthorsAction(resolvedAuthors));
-                            }}
-                            onCreateCourse={(course) => {
-                                dispatch(addCourseAction(course));
-                                navigate("/courses");
-                            }}
                             onCancel={() => navigate("/courses")}
                         />
                     </PrivateRoute>

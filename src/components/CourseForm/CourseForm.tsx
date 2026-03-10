@@ -1,31 +1,29 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { v4 as uuidv4 } from "uuid";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
-import type { Author, Course } from "../../constants.types";
+import type { AppDispatch } from "../../store";
 
 import Button from "../../common/Button/Button";
 import Input from "../../common/Input/Input";
 import AuthorItem from "./components/AuthorItem/AuthorItem";
 
 import { BUTTON_TEXT } from "../../constants";
-import formatDate from "../../helpers/formatDate";
 import getCourseDuration from "../../helpers/getCourseDuration";
+import { createAuthorThunk } from "../../store/authors/thunk";
+import { createCourseThunk } from "../../store/courses/thunk";
 
 import { CourseFormProps } from "./CourseForm.types";
 import styles from "./CourseForm.module.css";
 
-const generateId = () => uuidv4();
-
-const CourseForm: React.FC<CourseFormProps> = ({
-    authors,
-    setAuthors,
-    onCreateCourse,
-    onCancel,
-}) => {
+const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
+    const dispatch = useDispatch<AppDispatch>();
+    const navigate = useNavigate();
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [duration, setDuration] = useState("");
     const [authorName, setAuthorName] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [selectedAuthorIds, setSelectedAuthorIds] = useState<string[]>([]);
 
@@ -45,7 +43,7 @@ const CourseForm: React.FC<CourseFormProps> = ({
         }
     };
 
-    const handleCreateAuthor = () => {
+    const handleCreateAuthor = async () => {
         if (authorName.trim().length < 2) {
             setErrors((prev) => ({
                 ...prev,
@@ -54,14 +52,18 @@ const CourseForm: React.FC<CourseFormProps> = ({
             return;
         }
 
-        const newAuthor: Author = {
-            id: generateId(),
-            name: authorName.trim(),
-        };
-
-        setAuthors((prev) => [...prev, newAuthor]);
-        setAuthorName("");
-        setErrors((prev) => ({ ...prev, authorName: "" }));
+        try {
+            setIsSubmitting(true);
+            await dispatch(
+                createAuthorThunk({
+                    name: authorName.trim(),
+                })
+            ).unwrap();
+            setAuthorName("");
+            setErrors((prev) => ({ ...prev, authorName: "" }));
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const handleAddAuthor = (authorId: string) => {
@@ -77,7 +79,7 @@ const CourseForm: React.FC<CourseFormProps> = ({
         setSelectedAuthorIds((prev) => prev.filter((id) => id !== authorId));
     };
 
-    const handleCreateCourse = (event: FormEvent<HTMLFormElement>) => {
+    const handleCreateCourse = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
         const nextErrors = {
@@ -108,20 +110,24 @@ const CourseForm: React.FC<CourseFormProps> = ({
             return;
         }
 
-        const newCourse: Course = {
-            id: generateId(),
-            title: title.trim(),
-            description: description.trim(),
-            duration: Number(duration),
-            creationDate: formatDate(new Date()),
-            authors: selectedAuthorIds,
-        };
-
-        onCreateCourse(newCourse);
-        setTitle("");
-        setDescription("");
-        setDuration("");
-        setSelectedAuthorIds([]);
+        try {
+            setIsSubmitting(true);
+            await dispatch(
+                createCourseThunk({
+                    title: title.trim(),
+                    description: description.trim(),
+                    duration: Number(duration),
+                    authors: selectedAuthorIds,
+                })
+            ).unwrap();
+            setTitle("");
+            setDescription("");
+            setDuration("");
+            setSelectedAuthorIds([]);
+            navigate("/courses");
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const handleCancel = () => {
@@ -345,6 +351,7 @@ const CourseForm: React.FC<CourseFormProps> = ({
                                     className={
                                         styles["create-course__author-button"]
                                     }
+                                    disabled={isSubmitting}
                                 />
                             </div>
 
@@ -471,10 +478,12 @@ const CourseForm: React.FC<CourseFormProps> = ({
                         type="button"
                         buttonText={BUTTON_TEXT.CANCEL}
                         onClick={handleCancel}
+                        disabled={isSubmitting}
                     />
                     <Button
                         type="submit"
                         buttonText={BUTTON_TEXT.CREATE_COURSE}
+                        disabled={isSubmitting}
                     />
                 </div>
             </form>

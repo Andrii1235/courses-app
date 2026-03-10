@@ -1,10 +1,6 @@
-import type { Dispatch, SetStateAction } from "react";
-
-import type { Author, Course } from "../../constants.types";
+import type { Author } from "../../constants.types";
 
 export interface CourseFormProps {
     authors: Author[];
-    setAuthors: Dispatch<SetStateAction<Author[]>>;
-    onCreateCourse: (course: Course) => void;
     onCancel?: () => void;
 }
