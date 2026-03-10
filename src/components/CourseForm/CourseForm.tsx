@@ -56,6 +56,25 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
         setSelectedAuthorIds(currentCourse.authors);
     }, [currentCourse]);
 
+    if (isEditMode && !currentCourse) {
+        return (
+            <section
+                className={`${styles["create-course"]} ${styles["create-course--empty"]}`}
+            >
+                <div className={styles["create-course__empty-state"]}>
+                    <h2 className={styles["create-course__title"]}>
+                        Course not found
+                    </h2>
+                    <Button
+                        type="button"
+                        buttonText={BUTTON_TEXT.BACK}
+                        onClick={() => navigate("/courses")}
+                    />
+                </div>
+            </section>
+        );
+    }
+
     const handleDurationChange = (event: ChangeEvent<HTMLInputElement>) => {
         const onlyDigits = event.target.value.replace(/\D/g, "");
         setDuration(onlyDigits);

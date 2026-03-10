@@ -5,10 +5,25 @@
     padding: 57px 0 130px;
 }
 
+.create-course--empty {
+    min-height: calc(100vh - var(--header-height) - 57px);
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 57px;
+}
+
 .create-course__title {
     color: var(--color-text-dark);
     font-size: var(--font-size-h3);
     font-weight: var(--font-weight-h3);
+}
+
+.create-course__empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
 }
 
 .create-course__form {
