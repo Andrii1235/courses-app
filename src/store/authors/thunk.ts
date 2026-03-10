@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
-import { STORAGE_KEYS } from "../../constants";
 import type { Author } from "../../constants.types";
+import { getAuthToken } from "../../helpers/getAuthToken";
 import {
     createAuthor,
     fetchAuthors,
@@ -19,9 +19,7 @@ export const createAuthorThunk = createAsyncThunk<
     CreateAuthorPayload,
     { state: RootState }
 >("authors/create", async (payload, { getState }) => {
-    const tokenFromState = getState().user.token;
-    const tokenFromStorage = localStorage.getItem(STORAGE_KEYS.TOKEN) ?? "";
-    const token = tokenFromState || tokenFromStorage;
+    const token = getAuthToken(getState().user.token);
 
     if (!token) {
         throw new Error("Token is missing.");

@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
-import { STORAGE_KEYS } from "../../constants";
+import { getAuthToken } from "../../helpers/getAuthToken";
 import { getCurrentUser, logoutUser } from "../../services/auth/auth.service";
 import type { CurrentUserResult } from "../../services/auth/auth.types";
 import type { RootState } from "../index";
@@ -10,9 +10,7 @@ export const getCurrentUserThunk = createAsyncThunk<
     void,
     { state: RootState }
 >("user/getCurrentUser", async (_, { getState }) => {
-    const tokenFromState = getState().user.token;
-    const tokenFromStorage = localStorage.getItem(STORAGE_KEYS.TOKEN) ?? "";
-    const token = tokenFromState || tokenFromStorage;
+    const token = getAuthToken(getState().user.token);
 
     if (!token) {
         throw new Error("Token is missing.");
@@ -26,9 +24,7 @@ export const logoutUserThunk = createAsyncThunk<
     void,
     { state: RootState }
 >("user/logout", async (_, { getState }) => {
-    const tokenFromState = getState().user.token;
-    const tokenFromStorage = localStorage.getItem(STORAGE_KEYS.TOKEN) ?? "";
-    const token = tokenFromState || tokenFromStorage;
+    const token = getAuthToken(getState().user.token);
 
     if (!token) {
         throw new Error("Token is missing.");

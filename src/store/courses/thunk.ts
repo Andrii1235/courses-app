@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
-import { STORAGE_KEYS } from "../../constants";
 import type { Course } from "../../constants.types";
+import { getAuthToken } from "../../helpers/getAuthToken";
 import {
     createCourse,
     deleteCourse,
@@ -21,9 +21,7 @@ export const deleteCourseThunk = createAsyncThunk<
     string,
     { state: RootState }
 >("courses/delete", async (courseId, { getState }) => {
-    const tokenFromState = getState().user.token;
-    const tokenFromStorage = localStorage.getItem(STORAGE_KEYS.TOKEN) ?? "";
-    const token = tokenFromState || tokenFromStorage;
+    const token = getAuthToken(getState().user.token);
 
     if (!token) {
         throw new Error("Token is missing.");
@@ -39,9 +37,7 @@ export const createCourseThunk = createAsyncThunk<
     CreateCoursePayload,
     { state: RootState }
 >("courses/create", async (payload, { getState }) => {
-    const tokenFromState = getState().user.token;
-    const tokenFromStorage = localStorage.getItem(STORAGE_KEYS.TOKEN) ?? "";
-    const token = tokenFromState || tokenFromStorage;
+    const token = getAuthToken(getState().user.token);
 
     if (!token) {
         throw new Error("Token is missing.");
@@ -55,9 +51,7 @@ export const updateCourseThunk = createAsyncThunk<
     { courseId: string; payload: CreateCoursePayload },
     { state: RootState }
 >("courses/update", async ({ courseId, payload }, { getState }) => {
-    const tokenFromState = getState().user.token;
-    const tokenFromStorage = localStorage.getItem(STORAGE_KEYS.TOKEN) ?? "";
-    const token = tokenFromState || tokenFromStorage;
+    const token = getAuthToken(getState().user.token);
 
     if (!token) {
         throw new Error("Token is missing.");
