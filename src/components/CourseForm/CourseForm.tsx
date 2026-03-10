@@ -59,10 +59,10 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
     if (isEditMode && !currentCourse) {
         return (
             <section
-                className={`${styles["create-course"]} ${styles["create-course--empty"]}`}
+                className={`${styles["course-form"]} ${styles["course-form--empty"]}`}
             >
-                <div className={styles["create-course__empty-state"]}>
-                    <h2 className={styles["create-course__title"]}>
+                <div className={styles["course-form__empty-state"]}>
+                    <h2 className={styles["course-form__title"]}>
                         Course not found
                     </h2>
                     <Button
@@ -210,21 +210,21 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
     );
 
     return (
-        <section className={styles["create-course"]}>
-            <h2 className={styles["create-course__title"]}>
+        <section className={styles["course-form"]}>
+            <h2 className={styles["course-form__title"]}>
                 {isEditMode ? "Course Edit Page" : "Course Create Page"}
             </h2>
 
             <form
-                className={styles["create-course__form"]}
+                className={styles["course-form__form"]}
                 onSubmit={handleCreateCourse}
             >
-                <div className={styles["create-course__card"]}>
-                    <h3 className={styles["create-course__section-title"]}>
+                <div className={styles["course-form__card"]}>
+                    <h3 className={styles["course-form__section-title"]}>
                         Main Info
                     </h3>
 
-                    <div className={styles["create-course__field"]}>
+                    <div className={styles["course-form__field"]}>
                         <Input
                             labelText="Title"
                             placeholderText="Input text"
@@ -240,27 +240,27 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
                             }}
                             className={
                                 errors.title
-                                    ? styles["create-course__input--error"]
+                                    ? styles["course-form__input--error"]
                                     : undefined
                             }
                         />
-                        <span className={styles["create-course__error"]}>
+                        <span className={styles["course-form__error"]}>
                             {errors.title}
                         </span>
                     </div>
 
-                    <div className={styles["create-course__field"]}>
+                    <div className={styles["course-form__field"]}>
                         <label
-                            className={styles["create-course__label"]}
+                            className={styles["course-form__label"]}
                             htmlFor="description"
                         >
                             Description
                         </label>
                         <textarea
                             id="description"
-                            className={`${styles["create-course__textarea"]} ${
+                            className={`${styles["course-form__textarea"]} ${
                                 errors.description
-                                    ? styles["create-course__textarea--error"]
+                                    ? styles["course-form__textarea--error"]
                                     : ""
                             }`}
                             placeholder="Input text"
@@ -275,61 +275,39 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
                                 }
                             }}
                         />
-                        <span className={styles["create-course__error"]}>
+                        <span className={styles["course-form__error"]}>
                             {errors.description}
                         </span>
                     </div>
 
-                    <div className={styles["create-course__duration"]}>
-                        <h3 className={styles["create-course__section-title"]}>
+                    <div className={styles["course-form__duration"]}>
+                        <h3 className={styles["course-form__section-title"]}>
                             Duration
                         </h3>
                         <div
-                            className={
-                                styles["create-course__duration-field-wrapper"]
-                            }
+                            className={styles["course-form__duration-field-wrapper"]}
                         >
-                            <div
-                                className={
-                                    styles["create-course__duration-field"]
-                                }
-                            >
+                            <div className={styles["course-form__duration-field"]}>
                                 <Input
                                     labelText="Duration"
                                     placeholderText="Input text"
                                     value={duration}
                                     inputMode="numeric"
                                     onChange={handleDurationChange}
-                                    className={`${styles["create-course__duration-input"]} ${
+                                    className={`${styles["course-form__duration-input"]} ${
                                         errors.duration
-                                            ? styles[
-                                                  "create-course__input--error"
-                                              ]
+                                            ? styles["course-form__input--error"]
                                             : ""
                                     }`}
                                 />
-                                <span
-                                    className={styles["create-course__error"]}
-                                >
+                                <span className={styles["course-form__error"]}>
                                     {errors.duration}
                                 </span>
                             </div>
-                            <div
-                                className={
-                                    styles["create-course__duration-preview"]
-                                }
-                            >
-                                <span
-                                    className={
-                                        styles["create-course__duration-time"]
-                                    }
-                                >
+                            <div className={styles["course-form__duration-preview"]}>
+                                <span className={styles["course-form__duration-time"]}>
                                     <span
-                                        className={
-                                            styles[
-                                                "create-course__duration-time-value"
-                                            ]
-                                        }
+                                        className={styles["course-form__duration-time-value"]}
                                     >
                                         {durationTime}
                                     </span>{" "}
@@ -339,27 +317,13 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
                         </div>
                     </div>
 
-                    <div className={styles["create-course__authors"]}>
-                        <div
-                            className={styles["create-course__authors-section"]}
-                        >
-                            <h3
-                                className={
-                                    styles["create-course__section-title"]
-                                }
-                            >
+                    <div className={styles["course-form__authors"]}>
+                        <div className={styles["course-form__authors-section"]}>
+                            <h3 className={styles["course-form__section-title"]}>
                                 Authors
                             </h3>
-                            <div
-                                className={
-                                    styles["create-course__author-create"]
-                                }
-                            >
-                                <div
-                                    className={
-                                        styles["create-course__author-field"]
-                                    }
-                                >
+                            <div className={styles["course-form__author-create"]}>
+                                <div className={styles["course-form__author-field"]}>
                                     <Input
                                         labelText="Author Name"
                                         placeholderText="Input text"
@@ -373,23 +337,13 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
                                                 }));
                                             }
                                         }}
-                                        className={`${
-                                            styles[
-                                                "create-course__author-input"
-                                            ]
-                                        } ${
+                                        className={`${styles["course-form__author-input"]} ${
                                             errors.authorName
-                                                ? styles[
-                                                      "create-course__input--error"
-                                                  ]
+                                                ? styles["course-form__input--error"]
                                                 : ""
                                         }`}
                                     />
-                                    <span
-                                        className={
-                                            styles["create-course__error"]
-                                        }
-                                    >
+                                    <span className={styles["course-form__error"]}>
                                         {errors.authorName}
                                     </span>
                                 </div>
@@ -397,38 +351,18 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
                                     type="button"
                                     buttonText={BUTTON_TEXT.CREATE_AUTHOR}
                                     onClick={handleCreateAuthor}
-                                    className={
-                                        styles["create-course__author-button"]
-                                    }
+                                    className={styles["course-form__author-button"]}
                                     disabled={isSubmitting}
                                 />
                             </div>
 
-                            <div
-                                className={
-                                    styles["create-course__authors-list"]
-                                }
-                            >
-                                <h4
-                                    className={
-                                        styles[
-                                            "create-course__subsection-title"
-                                        ]
-                                    }
-                                >
+                            <div className={styles["course-form__authors-list"]}>
+                                <h4 className={styles["course-form__subsection-title"]}>
                                     Authors List
                                 </h4>
-                                <div
-                                    className={
-                                        styles["create-course__authors-items"]
-                                    }
-                                >
+                                <div className={styles["course-form__authors-items"]}>
                                     {availableAuthors.length === 0 ? (
-                                        <span
-                                            className={
-                                                styles["create-course__empty"]
-                                            }
-                                        >
+                                        <span className={styles["course-form__empty"]}>
                                             Author list is empty
                                         </span>
                                     ) : (
@@ -445,50 +379,24 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
                                     )}
                                 </div>
                                 {availableAuthors.length > 3 ? (
-                                    <p
-                                        className={
-                                            styles["create-course__scroll-hint"]
-                                        }
-                                    >
+                                    <p className={styles["course-form__scroll-hint"]}>
                                         Scroll to see more
                                     </p>
                                 ) : null}
                             </div>
                         </div>
 
-                        <div
-                            className={
-                                styles["create-course__course-authors-section"]
-                            }
-                        >
-                            <h3
-                                className={
-                                    styles["create-course__section-title"]
-                                }
-                            >
+                        <div className={styles["course-form__course-authors-section"]}>
+                            <h3 className={styles["course-form__section-title"]}>
                                 Course Authors
                             </h3>
                             {courseAuthors.length === 0 ? (
-                                <span
-                                    className={styles["create-course__empty"]}
-                                >
+                                <span className={styles["course-form__empty"]}>
                                     Author list is empty
                                 </span>
                             ) : (
-                                <div
-                                    className={
-                                        styles[
-                                            "create-course__course-authors-list"
-                                        ]
-                                    }
-                                >
-                                    <div
-                                        className={
-                                            styles[
-                                                "create-course__course-authors-items"
-                                            ]
-                                        }
-                                    >
+                                <div className={styles["course-form__course-authors-list"]}>
+                                    <div className={styles["course-form__course-authors-items"]}>
                                         {courseAuthors.map((author) => (
                                             <AuthorItem
                                                 key={author.id}
@@ -503,26 +411,20 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
                                         ))}
                                     </div>
                                     {courseAuthors.length > 3 ? (
-                                        <p
-                                            className={
-                                                styles[
-                                                    "create-course__scroll-hint"
-                                                ]
-                                            }
-                                        >
+                                        <p className={styles["course-form__scroll-hint"]}>
                                             Scroll to see more
                                         </p>
                                     ) : null}
                                 </div>
                             )}
-                            <span className={styles["create-course__error"]}>
+                            <span className={styles["course-form__error"]}>
                                 {errors.courseAuthors}
                             </span>
                         </div>
                     </div>
                 </div>
 
-                <div className={styles["create-course__actions"]}>
+                <div className={styles["course-form__actions"]}>
                     <Button
                         type="button"
                         buttonText={BUTTON_TEXT.CANCEL}
