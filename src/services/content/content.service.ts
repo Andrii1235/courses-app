@@ -29,3 +29,19 @@ export const fetchAuthors = async (): Promise<Author[]> => {
     const payload = (await response.json()) as ApiListResponse<Author>;
     return parseListResponse(response, payload, "Failed to load authors.");
 };
+
+export const deleteCourse = async (
+    courseId: string,
+    token: string
+): Promise<void> => {
+    const response = await fetch(`${API_BASE_URL}/courses/${courseId}`, {
+        method: "DELETE",
+        headers: {
+            Authorization: token,
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to delete course.");
+    }
+};

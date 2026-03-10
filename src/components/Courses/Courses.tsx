@@ -12,16 +12,12 @@ import type { AppDispatch } from "../../store";
 
 import { BUTTON_TEXT } from "../../constants";
 import { getAuthors } from "../../store/authors/authors.selectors";
-import { removeCourse as removeCourseAction } from "../../store/courses/coursesSlice";
 import { getCourses } from "../../store/courses/courses.selectors";
+import { deleteCourseThunk } from "../../store/courses/thunk";
 
 import styles from "./Courses.module.css";
 
-const Courses: React.FC<CoursesProps> = ({
-    isAuthorized,
-    canManageCourses,
-    onAddCourse,
-}) => {
+const Courses: React.FC<CoursesProps> = ({ canManageCourses, onAddCourse }) => {
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
     const courses = useSelector(getCourses);
@@ -42,7 +38,11 @@ const Courses: React.FC<CoursesProps> = ({
     };
 
     const handleDeleteCourse = (courseId: string) => {
-        dispatch(removeCourseAction(courseId));
+        dispatch(deleteCourseThunk(courseId));
+    };
+
+    const handleUpdateCourse = (courseId: string) => {
+        navigate(`/courses/update/${courseId}`);
     };
 
     const filteredCourses = courses.filter((course) => {
@@ -75,11 +75,12 @@ const Courses: React.FC<CoursesProps> = ({
                             key={course.id}
                             course={course}
                             authors={authors}
-                            isAuthorized={isAuthorized}
+                            canManageCourses={canManageCourses}
                             onShowCourse={(courseId) =>
                                 navigate(`/courses/${courseId}`)
                             }
                             onDeleteCourse={handleDeleteCourse}
+                            onUpdateCourse={handleUpdateCourse}
                         />
                     ))
                 ) : (

@@ -31,7 +31,6 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
                 element={
                     hasToken ? (
                         <Courses
-                            isAuthorized={hasToken}
                             canManageCourses={isAdmin}
                             onAddCourse={() => navigate("/courses/add")}
                         />
@@ -70,6 +69,28 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ hasToken, onLogin }) => {
                     ) : (
                         <Navigate to="/login" replace />
                     )
+                }
+            />
+            <Route
+                path="/courses/update/:courseId"
+                element={
+                    <PrivateRoute redirectPath="/courses">
+                        <CourseForm
+                            authors={authors}
+                            setAuthors={(nextAuthors) => {
+                                const resolvedAuthors =
+                                    typeof nextAuthors === "function"
+                                        ? nextAuthors(authors)
+                                        : nextAuthors;
+                                dispatch(setAuthorsAction(resolvedAuthors));
+                            }}
+                            onCreateCourse={(course) => {
+                                dispatch(addCourseAction(course));
+                                navigate("/courses");
+                            }}
+                            onCancel={() => navigate("/courses")}
+                        />
+                    </PrivateRoute>
                 }
             />
             <Route
