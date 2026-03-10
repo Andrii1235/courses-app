@@ -8,6 +8,7 @@ export const BUTTON_TEXT = {
     REGISTRATION: "Register",
     CREATE_AUTHOR: "Create author",
     CREATE_COURSE: "Create course",
+    UPDATE_COURSE: "Update Course",
     CANCEL: "Cancel",
 } as const;
 

@@ -1,6 +1,6 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
-import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate, useParams } from "react-router-dom";
 
 import type { AppDispatch } from "../../store";
 
@@ -11,7 +11,11 @@ import AuthorItem from "./components/AuthorItem/AuthorItem";
 import { BUTTON_TEXT } from "../../constants";
 import getCourseDuration from "../../helpers/getCourseDuration";
 import { createAuthorThunk } from "../../store/authors/thunk";
-import { createCourseThunk } from "../../store/courses/thunk";
+import { getCourses } from "../../store/courses/courses.selectors";
+import {
+    createCourseThunk,
+    updateCourseThunk,
+} from "../../store/courses/thunk";
 
 import { CourseFormProps } from "./CourseForm.types";
 import styles from "./CourseForm.module.css";
@@ -19,6 +23,12 @@ import styles from "./CourseForm.module.css";
 const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
+    const { courseId } = useParams();
+    const courses = useSelector(getCourses);
+    const currentCourse = courseId
+        ? courses.find((course) => course.id === courseId)
+        : undefined;
+    const isEditMode = Boolean(courseId);
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [duration, setDuration] = useState("");
@@ -34,6 +44,17 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
         courseAuthors: "",
         authorName: "",
     });
+
+    useEffect(() => {
+        if (!currentCourse) {
+            return;
+        }
+
+        setTitle(currentCourse.title);
+        setDescription(currentCourse.description);
+        setDuration(String(currentCourse.duration));
+        setSelectedAuthorIds(currentCourse.authors);
+    }, [currentCourse]);
 
     const handleDurationChange = (event: ChangeEvent<HTMLInputElement>) => {
         const onlyDigits = event.target.value.replace(/\D/g, "");
@@ -112,14 +133,23 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
 
         try {
             setIsSubmitting(true);
-            await dispatch(
-                createCourseThunk({
-                    title: title.trim(),
-                    description: description.trim(),
-                    duration: Number(duration),
-                    authors: selectedAuthorIds,
-                })
-            ).unwrap();
+            const payload = {
+                title: title.trim(),
+                description: description.trim(),
+                duration: Number(duration),
+                authors: selectedAuthorIds,
+            };
+
+            if (isEditMode && courseId) {
+                await dispatch(
+                    updateCourseThunk({
+                        courseId,
+                        payload,
+                    })
+                ).unwrap();
+            } else {
+                await dispatch(createCourseThunk(payload)).unwrap();
+            }
             setTitle("");
             setDescription("");
             setDuration("");
@@ -163,7 +193,7 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
     return (
         <section className={styles["create-course"]}>
             <h2 className={styles["create-course__title"]}>
-                Course Edit/Create Page
+                {isEditMode ? "Course Edit Page" : "Course Create Page"}
             </h2>
 
             <form
@@ -482,7 +512,11 @@ const CourseForm: React.FC<CourseFormProps> = ({ authors, onCancel }) => {
                     />
                     <Button
                         type="submit"
-                        buttonText={BUTTON_TEXT.CREATE_COURSE}
+                        buttonText={
+                            isEditMode
+                                ? BUTTON_TEXT.UPDATE_COURSE
+                                : BUTTON_TEXT.CREATE_COURSE
+                        }
                         disabled={isSubmitting}
                     />
                 </div>

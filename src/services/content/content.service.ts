@@ -100,3 +100,21 @@ export const createAuthor = async (
 
     return parseItemResponse(response, result, "Failed to create author.");
 };
+
+export const updateCourse = async (
+    courseId: string,
+    payload: CreateCoursePayload,
+    token: string
+): Promise<Course> => {
+    const response = await fetch(`${API_BASE_URL}/courses/${courseId}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: token,
+        },
+        body: JSON.stringify(payload),
+    });
+    const result = (await response.json()) as ApiItemResponse<Course>;
+
+    return parseItemResponse(response, result, "Failed to update course.");
+};

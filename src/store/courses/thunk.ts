@@ -6,6 +6,7 @@ import {
     createCourse,
     deleteCourse,
     fetchCourses,
+    updateCourse,
 } from "../../services/content/content.service";
 import type { CreateCoursePayload } from "../../services/content/content.types";
 import type { RootState } from "../index";
@@ -47,4 +48,20 @@ export const createCourseThunk = createAsyncThunk<
     }
 
     return createCourse(payload, token);
+});
+
+export const updateCourseThunk = createAsyncThunk<
+    Course,
+    { courseId: string; payload: CreateCoursePayload },
+    { state: RootState }
+>("courses/update", async ({ courseId, payload }, { getState }) => {
+    const tokenFromState = getState().user.token;
+    const tokenFromStorage = localStorage.getItem(STORAGE_KEYS.TOKEN) ?? "";
+    const token = tokenFromState || tokenFromStorage;
+
+    if (!token) {
+        throw new Error("Token is missing.");
+    }
+
+    return updateCourse(courseId, payload, token);
 });
