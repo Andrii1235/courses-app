@@ -6,11 +6,12 @@ import Header from "./components/Header/Header";
 import AppRoutes from "./routes/AppRoutes";
 
 import { STORAGE_KEYS } from "./constants";
-import { fetchAuthors, fetchCourses } from "./services/content/content.service";
 import type { AppDispatch } from "./store";
-import { setAuthors as setAuthorsAction } from "./store/authors/authorsSlice";
-import { setCourses as setCoursesAction } from "./store/courses/coursesSlice";
-import { getIsAuth } from "./store/user/user.selectors";
+import { getAuthorsThunk } from "./store/authors/thunk";
+import { getCoursesThunk } from "./store/courses/thunk";
+import { getIsAuth, getIsUserLoaded } from "./store/user/user.selectors";
+import { removeUser } from "./store/user/userSlice";
+import { getCurrentUserThunk } from "./store/user/thunk";
 
 import styles from "./App.module.css";
 
@@ -18,6 +19,7 @@ function App() {
     const dispatch = useDispatch<AppDispatch>();
     const location = useLocation();
     const hasToken = useSelector(getIsAuth);
+    const isUserLoaded = useSelector(getIsUserLoaded);
     const [hasLoadedContent, setHasLoadedContent] = useState(false);
 
     useEffect(() => {
@@ -27,13 +29,10 @@ function App() {
     useEffect(() => {
         const loadContent = async () => {
             try {
-                const [coursesResponse, authorsResponse] = await Promise.all([
-                    fetchCourses(),
-                    fetchAuthors(),
+                await Promise.all([
+                    dispatch(getCoursesThunk()).unwrap(),
+                    dispatch(getAuthorsThunk()).unwrap(),
                 ]);
-
-                dispatch(setCoursesAction(coursesResponse));
-                dispatch(setAuthorsAction(authorsResponse));
             } catch (error) {
                 console.error(error);
             } finally {
@@ -46,12 +45,21 @@ function App() {
         }
     }, [dispatch, hasLoadedContent]);
 
-    const handleLogin = (token: string, userName: string) => {
-        const normalizedToken = token.startsWith("Bearer ")
-            ? token
-            : `Bearer ${token}`;
+    useEffect(() => {
+        if (!hasToken) {
+            return;
+        }
+        dispatch(getCurrentUserThunk())
+            .unwrap()
+            .catch(() => {
+                dispatch(removeUser());
+                localStorage.removeItem(STORAGE_KEYS.TOKEN);
+                localStorage.removeItem(STORAGE_KEYS.USER_NAME);
+            });
+    }, [dispatch, hasToken]);
 
-        localStorage.setItem(STORAGE_KEYS.TOKEN, normalizedToken);
+    const handleLogin = (token: string, userName: string) => {
+        localStorage.setItem(STORAGE_KEYS.TOKEN, token);
         localStorage.setItem(STORAGE_KEYS.USER_NAME, userName.trim());
     };
 
@@ -59,7 +67,9 @@ function App() {
         <div className={styles.app}>
             <Header />
             <main className={styles["app__content"]}>
-                <AppRoutes hasToken={hasToken} onLogin={handleLogin} />
+                {!hasLoadedContent || (hasToken && !isUserLoaded) ? null : (
+                    <AppRoutes hasToken={hasToken} onLogin={handleLogin} />
+                )}
             </main>
         </div>
     );

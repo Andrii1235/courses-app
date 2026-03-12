@@ -24,3 +24,9 @@ export interface LoginResult {
     userName: string;
     userEmail: string;
 }
+
+export interface CurrentUserResult {
+    name: string;
+    email: string;
+    role: string;
+}

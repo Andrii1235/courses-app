@@ -2,6 +2,7 @@ import { API_BASE_URL } from "../../constants";
 
 import type {
     ApiResponse,
+    CurrentUserResult,
     LoginPayload,
     LoginResult,
     RegisterPayload,
@@ -65,5 +66,50 @@ export const registerUser = async (payload: RegisterPayload): Promise<void> => {
     const error = parseError(response, result, "Registration failed.");
     if (error) {
         throw new Error(error);
+    }
+};
+
+export const getCurrentUser = async (
+    token: string
+): Promise<CurrentUserResult> => {
+    const response = await fetch(`${API_BASE_URL}/users/me`, {
+        method: "GET",
+        headers: {
+            Authorization: token,
+        },
+    });
+
+    const result = (await response.json()) as ApiResponse<{
+        name?: string;
+        email?: string;
+        role?: string;
+    }>;
+    const error = parseError(response, result, "Failed to load current user.");
+    if (error) {
+        throw new Error(error);
+    }
+
+    if (!result.result) {
+        throw new Error("Current user was not received.");
+    }
+
+    return {
+        name: typeof result.result.name === "string" ? result.result.name : "",
+        email:
+            typeof result.result.email === "string" ? result.result.email : "",
+        role: typeof result.result.role === "string" ? result.result.role : "",
+    };
+};
+
+export const logoutUser = async (token: string): Promise<void> => {
+    const response = await fetch(`${API_BASE_URL}/logout`, {
+        method: "DELETE",
+        headers: {
+            Authorization: token,
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error("Logout failed.");
     }
 };

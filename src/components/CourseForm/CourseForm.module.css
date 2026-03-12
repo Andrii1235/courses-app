@@ -1,23 +1,38 @@
-.create-course {
+.course-form {
     display: flex;
     flex-direction: column;
     gap: 45px;
     padding: 57px 0 130px;
 }
 
-.create-course__title {
+.course-form--empty {
+    min-height: calc(100vh - var(--header-height) - 57px);
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 57px;
+}
+
+.course-form__title {
     color: var(--color-text-dark);
     font-size: var(--font-size-h3);
     font-weight: var(--font-weight-h3);
 }
 
-.create-course__form {
+.course-form__empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+}
+
+.course-form__form {
     display: flex;
     flex-direction: column;
     gap: 32px;
 }
 
-.create-course__card {
+.course-form__card {
     display: flex;
     flex-direction: column;
     padding: 42px 80px 76px;
@@ -26,33 +41,33 @@
     border-radius: 4px;
 }
 
-.create-course__section-title {
+.course-form__section-title {
     color: #333e48;
     font-size: 24px;
     font-weight: var(--font-weight-bold);
     margin-bottom: 24px;
 }
 
-.create-course__subsection-title {
+.course-form__subsection-title {
     color: var(--color-text-dark);
     font-size: var(--font-size-heading);
     font-weight: var(--font-weight-bold);
     margin-bottom: 8px;
 }
 
-.create-course__field {
+.course-form__field {
     display: flex;
     flex-direction: column;
     margin-bottom: 4px;
 }
 
-.create-course__label {
+.course-form__label {
     color: var(--color-text-dark);
     font-weight: var(--font-weight-bold);
     line-height: 1.25;
 }
 
-.create-course__textarea {
+.course-form__textarea {
     min-height: 140px;
     resize: none;
     border: 1px solid #d9d9d9;
@@ -60,110 +75,110 @@
     padding: 12px 16px;
     font-family: "Open Sans", sans-serif;
 }
-.create-course__textarea::placeholder {
+.course-form__textarea::placeholder {
     color: #d9d9d9;
     font-family: "Open Sans", sans-serif;
 }
 
-.create-course__textarea--error {
+.course-form__textarea--error {
     border-color: #ff0000;
 }
 
-.create-course__input--error {
+.course-form__input--error {
     border-color: #ff0000;
 }
 
-.create-course__error {
+.course-form__error {
     display: block;
     min-height: 20px;
     color: #ff0000;
     line-height: 1.25;
 }
 
-.create-course__duration {
+.course-form__duration {
     display: flex;
     flex-direction: column;
 }
 
-.create-course__duration-field-wrapper {
+.course-form__duration-field-wrapper {
     display: flex;
     gap: 16px;
     align-items: center;
 }
 
-.create-course__duration-field {
+.course-form__duration-field {
     flex: 1 1 400px;
     max-width: 400px;
 }
 
-.create-course__duration-preview {
+.course-form__duration-preview {
     display: flex;
     align-items: center;
     gap: 6px;
     min-width: 140px;
 }
 
-.create-course__duration-label {
+.course-form__duration-label {
     color: var(--color-text-dark);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-bold);
 }
 
-.create-course__duration-time {
+.course-form__duration-time {
     color: var(--color-text-dark);
 }
 
-.create-course__duration-time-value {
+.course-form__duration-time-value {
     font-weight: var(--font-weight-bold);
 }
 
-.create-course__duration-input {
+.course-form__duration-input {
     height: 50px;
 }
 
-.create-course__authors {
+.course-form__authors {
     display: flex;
     gap: 80px;
     margin-top: 15px;
 }
 
-.create-course__authors-section {
+.course-form__authors-section {
     flex: 1 1 75%;
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.create-course__author-create {
+.course-form__author-create {
     display: flex;
     gap: 16px;
     align-items: flex-start;
 }
 
-.create-course__author-field {
+.course-form__author-field {
     display: flex;
     flex-direction: column;
     flex: 1 1 400px;
     max-width: 400px;
 }
 
-.create-course__author-input {
+.course-form__author-input {
     height: 50px;
 }
 
-.create-course__author-button {
+.course-form__author-button {
     min-width: 185px;
     align-self: center;
     white-space: nowrap;
 }
 
-.create-course__authors-list {
+.course-form__authors-list {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-.create-course__authors-items {
+.course-form__authors-items {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -173,20 +188,20 @@
     width: fit-content;
 }
 
-.create-course__course-authors-section {
+.course-form__course-authors-section {
     flex: 1 1 25%;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.create-course__course-authors-list {
+.course-form__course-authors-list {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.create-course__course-authors-items {
+.course-form__course-authors-items {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -196,24 +211,24 @@
     width: fit-content;
 }
 
-create-course__course-authors-section {
+.course-form__course-authors-section {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.create-course__empty {
+.course-form__empty {
     color: var(--color-text-dark);
 }
 
-.create-course__scroll-hint {
+.course-form__scroll-hint {
     margin: -7px 0 0;
     font-size: 12px;
     line-height: 1.2;
     color: #a4a6a9;
 }
 
-.create-course__actions {
+.course-form__actions {
     display: flex;
     justify-content: flex-end;
     gap: 20px;

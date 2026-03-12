@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 
-export interface ProtectedRouteProps {
-    isAllowed: boolean;
+export interface PrivateRouteProps {
     redirectPath?: string;
     children: ReactNode;
 }

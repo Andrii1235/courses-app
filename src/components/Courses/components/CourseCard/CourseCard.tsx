@@ -15,9 +15,10 @@ import styles from "./CourseCard.module.css";
 const CourseCard: React.FC<CourseCardProps> = ({
     course,
     authors,
-    isAuthorized,
+    canManageCourses,
     onShowCourse,
     onDeleteCourse,
+    onUpdateCourse,
 }) => {
     const authorsString = resolveAuthors(course, authors).join(", ");
 
@@ -67,7 +68,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
                             buttonText={BUTTON_TEXT.SHOW_COURSE}
                             onClick={() => onShowCourse?.(course.id)}
                         />
-                        {isAuthorized ? (
+                        {canManageCourses ? (
                             <>
                                 <Button
                                     aria-label="Delete course"
@@ -89,6 +90,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
                                     className={
                                         styles["course-card__icon-button"]
                                     }
+                                    onClick={() => onUpdateCourse?.(course.id)}
                                 >
                                     <img
                                         src={editIcon}
